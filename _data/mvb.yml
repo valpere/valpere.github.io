@@ -132,9 +132,39 @@
   category_uk: "Рефакторинг та відновлення"
   title_en: "Architecture Audit & Refactoring Roadmap"
   title_uk: "Аудит архітектури та дорожня карта рефакторингу"
-  body_en: "Before you refactor anything, you need a map. I audit your codebase architecture: bottlenecks, coupling issues, scaling limits, security gaps, and tech-debt hotspots. You get a prioritized refactoring roadmap with effort estimates, risk assessments, and recommended sequence. Know exactly what to fix first and why — before writing a single line of code."
-  body_uk: "Перш ніж щось рефакторити, потрібна карта. Проводжу аудит архітектури: вузькі місця, надмірна зв'язність, межі масштабування, прогалини безпеки й осередки техборгу. Ви отримуєте пріоритизовану дорожню карту з оцінками зусиль, ризиків і рекомендованою послідовністю. Точно знаєте, що чинити першим і чому — ще до першого рядка коду."
+  body_en: "Before you refactor anything, you need a map. I audit your codebase architecture: bottlenecks, coupling issues, scaling limits, security gaps, and tech-debt hotspots. You get a prioritized refactoring roadmap with effort estimates, risk assessments, and recommended sequence. Know exactly what to fix first and why — before writing a single line of code. Buying a product or overseeing an outside team? See Technical Due Diligence and Technical Supervision below."
+  body_uk: "Перш ніж щось рефакторити, потрібна карта. Проводжу аудит архітектури: вузькі місця, надмірна зв'язність, межі масштабування, прогалини безпеки й осередки техборгу. Ви отримуєте пріоритизовану дорожню карту з оцінками зусиль, ризиків і рекомендованою послідовністю. Точно знаєте, що чинити першим і чому — ще до першого рядка коду. Купуєте готовий продукт чи контролюєте чужу команду? Дивіться брифи про технічний Due Diligence і технічний нагляд нижче."
   tech: ["Audit", "Architecture", "Roadmap"]
+
+- slug: "technical-supervision-contractor-audit"
+  featured: true
+  category_en: "Refactoring & Recovery"
+  category_uk: "Рефакторинг та відновлення"
+  title_en: "Technical Supervision & Contractor Audit (Fractional CTO)"
+  title_uk: "Технічний нагляд та аудит підрядників (Fractional CTO)"
+  body_en: "Already have an agency, freelancers, or an in-house team building your product, but need an independent senior engineer on your side? I review specifications, architecture, pull requests (including AI-generated code), and run technical interviews for key hires — catching hidden tech debt, vendor lock-in, and security gaps before they burn your budget."
+  body_uk: "У вас уже є студія, фрілансери або штатна команда, але потрібен незалежний сеньйор на вашому боці? Проводжу технічний нагляд: перевіряю специфікації, архітектуру, pull requests (зокрема AI-згенерований код), а також технічні співбесіди кандидатів. Ловлю прихований техборг, vendor lock-in і дірки в безпеці до того, як вони з'їдять бюджет."
+  tech: ["Fractional CTO", "Code Audit", "AI Governance", "Hiring"]
+
+- slug: "technical-due-diligence-acquisition"
+  featured: true
+  category_en: "Refactoring & Recovery"
+  category_uk: "Рефакторинг та відновлення"
+  title_en: "Technical Due Diligence Before Buying a Store or SaaS"
+  title_uk: "Технічний Due Diligence перед купівлею магазину чи SaaS"
+  body_en: "Buying an existing e-commerce store or SaaS product? In 24–48 hours of read-only inspection, I audit the codebase, database schema, security posture, hosting dependencies, and hidden refactoring liabilities — delivering a plain-language risk report and realistic maintenance cost estimate before you sign the deal."
+  body_uk: "Плануєте купити готовий інтернет-магазин або SaaS-продукт? За 24–48 годин read-only перевірки проводжу аудит кодової бази, структури БД, безпеки, залежностей хостингу й прихованого техборгу — видаю зрозумілий бізнес-звіт із ризиками та реальною вартістю подальшої підтримки ще до підписання угоди."
+  tech: ["Due Diligence", "Security Audit", "Database", "E-commerce"]
+
+- slug: "targeted-site-tuning-modules"
+  featured: true
+  category_en: "Backend & DevOps"
+  category_uk: "Backend та DevOps"
+  title_en: "Targeted Site Tuning & High-Impact Modules (No Full Rewrite)"
+  title_uk: "Тюнінг діючого сайту та точкові модулі без переробки з нуля"
+  body_en: "You rarely need an expensive full rewrite to fix conversion or operations. I add surgical, zero-downtime engineering modules to live stores and web apps (OpenCart, WooCommerce, WordPress, custom): Core Web Vitals & SQL speedups, Schema.org + GA4/GTM tracking, CRM/payment/fiscalization bridges, XML feeds, and security hardening."
+  body_uk: "Щоб підняти швидкість і продажі, рідко потрібно дорого переписувати сайт із нуля. Додаю точкові інженерні модулі на живі магазини та веб-сервіси (OpenCart, WooCommerce, WordPress, кастом) без простою: прискорення Core Web Vitals і SQL, мікророзмітка Schema.org + GA4/GTM, інтеграції з CRM/оплатами/ПРРО, XML-фіди та захист."
+  tech: ["Performance", "Schema.org", "Integrations", "Zero-Downtime"]
 
 - slug: "legacy-modernization"
   featured: true
