@@ -26,13 +26,13 @@ permalink: /cv/
 
 Seasoned **Senior Software Engineer / Technical Lead** with **20+ years of professional experience** designing and delivering enterprise-grade software systems and AI-driven products. Expert in **Go** (3+), **Java** (5+), **Groovy** (6+), **Perl** (20+), and **TypeScript** (1+), with a strong focus on cloud-native development, scalable microservices, and data-intensive automation.
 
-Currently serving as **CTO**, directing technical strategy and AI workflow integration across multi-product SaaS development with a **20+ person engineering team**. Designs and implements AI-assisted engineering workflows — from spec-driven development and multi-model review pipelines to autonomous refactoring and context-engineered AI agents — that measurably accelerate delivery and reduce defect rates.
+Currently serving as **CTO**, directing technical strategy and AI workflow integration across multi-product SaaS development with a **20+ person engineering team**. Designs and implements AI-assisted engineering workflows — from spec-driven development and multi-model review pipelines to autonomous refactoring and context-engineered AI agents — that measurably accelerate delivery and reduce defect rates. Also engaged as a **Fractional CTO**: independent technical supervision of agencies, freelancers and in-house teams (specification, architecture and PR review, including AI-generated code), technical interviews for key hires, and pre-acquisition technical due diligence of e-commerce and SaaS products.
 
-Recently delivered, hands-on, four production AI systems end-to-end: a conversational RAG platform that automates document generation (100% artefact validity, ~$7/user/month), a voice AI agent handling ~20,000 support calls per month at ~80% automation, a substantial solo rebuild of a field-services SaaS platform (991 commits in 3 months, 474 passing tests, zero vulnerabilities), and primary-contributor work on a modular sales-CRM platform with AI-powered reporting and decision billing (1,366 commits, ~123K LOC). Combines deep technical expertise with hands-on leadership — from architecting scalable APIs and microservices to mentoring teams and driving modernization initiatives. Adept at transforming complex legacy platforms into efficient, cloud-native systems through automation, best practices, and strategic design.
+Currently building an AI system that creates, tests and runs Shopify ad campaigns end to end (stages 1–2 accepted, stage 3 in acceptance), and recently delivered Monobank QR payments for a commercial coffee machine (ESP32 + Cloudflare Worker, verified with real payments). Before that, delivered hands-on four production AI systems end-to-end: a conversational RAG platform that automates document generation (100% artefact validity, ~$7/user/month), a voice AI agent handling ~20,000 support calls per month at ~80% automation, a substantial solo rebuild of a field-services SaaS platform (991 commits in 3 months, 474 passing tests, zero vulnerabilities), and primary-contributor work on a modular sales-CRM platform with AI-powered reporting and decision billing (1,366 commits, ~123K LOC). Combines deep technical expertise with hands-on leadership — from architecting scalable APIs and microservices to mentoring teams and driving modernization initiatives. Adept at transforming complex legacy platforms into efficient, cloud-native systems through automation, best practices, and strategic design.
 
 Strong cross-functional communicator and problem-solver, passionate about system performance, software quality, and developer productivity.
 
-**Core Competencies:** Go & Java Specialist · AI/ML Integration · AI-Assisted Development · AI-Powered Pair Programming · AI-Augmented Spec-Driven Development · RAG & LLM Integration · Cloud-Native Systems · Automation Engineering · Backend Optimization · DevOps Integration · Microservices · CTO / Executive Engineering Leadership · Team Leadership · Technical Mentorship
+**Core Competencies:** Go & Java Specialist · AI/ML Integration · AI-Assisted Development · AI-Powered Pair Programming · AI-Augmented Spec-Driven Development · RAG & LLM Integration · Cloud-Native Systems · Automation Engineering · Backend Optimization · DevOps Integration · Microservices · CTO / Executive Engineering Leadership · Fractional CTO & Technical Due Diligence · Team Leadership · Technical Mentorship
 
 ---
 
@@ -92,7 +92,8 @@ Strong cross-functional communicator and problem-solver, passionate about system
 
 **Leadership & Collaboration**
 
-- **Roles:** CTO, Technical Lead, Architecture Advisor, Mentor
+- **Roles:** CTO, Fractional CTO, Technical Lead, Architecture Advisor, Mentor
+- **Advisory:** technical supervision of external teams and contractors, technical hiring interviews, pre-acquisition technical due diligence
 - **Practices:** Agile Scrum, After Action Review, Technical Documentation Standards, AI Workflow Engineering
 - **Project Delivery:** Requirements analysis, architecture documentation, cross-functional collaboration
 - **Strengths:** Team enablement, code quality governance, stakeholder communication, delivery excellence
@@ -115,9 +116,18 @@ Technical leadership and hands-on delivery of AI-driven backend systems. Serve a
 - Direct engineering strategy across multiple products with a 20+ person team
 - Design and implement AI-assisted engineering workflows: spec-driven development, multi-model PR review pipelines, context-engineered AI agents, autonomous quality gates
 - Architect multi-product SaaS platforms: React 19 + TypeScript frontends, Deno / Supabase Edge Functions, multi-provider LLM failover with Langfuse observability
+- Fractional CTO engagements: independent review of specifications, architecture and pull requests (including AI-generated code) for client-side teams and contractors; technical interviews for key hires; read-only technical due diligence (codebase, schema, security, hosting dependencies, refactoring liabilities) before acquiring a store or SaaS product
 
 **Selected Projects & Outcomes**
 
+- **AI Ad Campaign System — Shopify luxury-fashion store (Sep 2026 – present).** Sole engineer; three-stage delivery, stages 1–2 accepted, stage 3 in acceptance.
+  - Go backend turning live Shopify data (products, prices, inventory, orders) into Claude-generated offer/angle/hook hypotheses as schema-validated structured output
+  - Chat operator surface agrees the creative brief and produces preview and final videos (ffmpeg montage, captions checked against the approved script); Meta campaigns are always created paused
+  - Closed tool registry: anything that moves money is only a proposal, summarized by Go code rather than the model, with a single `Confirm` caller enforced by an AST test
+  - **Outcomes:** every ad gets a ROAS verdict reconciled against real Shopify orders (UTM, order time, variant, allocated amount) instead of the ad pixel; per-variant inventory guard
+- **Monobank QR Payments for a Coffee Machine (Sep 2026).** Hardware + backend, end-to-end.
+  - Monobank webhook → Cloudflare Worker (re-verifies each invoice with the Monobank API, server-side prices) → per-machine Durable Object queue (FIFO, TTL, acknowledged) → ESP32 HTTPS poll → optocoupler-isolated pulse on the coin connector
+  - **Outcomes:** verified on the customer's machine with real payments across all four price channels; no payment intermediary or monthly fee; 18 automated tests (forged webhooks, mismatched amounts, retries, ordering, expiry)
 - **AI Application Assistant — Conversational RAG / GovTech platform (2026).** Sole architect, engineer, and DevOps; 8-week MVP + 2-week calibration.
   - Go monolith (9 subsystems, single binary) on Hetzner, Telegram bot front end, deployed via Docker Compose
   - Retrieval-augmented generation with pgvector (HNSW) and **local Ollama bge-m3 embeddings** — keeping applicant data on-premise and retrieval resilient to cloud-LLM outages; OpenRouter (Claude / Gemini) for generation
@@ -144,7 +154,7 @@ Technical leadership and hands-on delivery of AI-driven backend systems. Serve a
   - Moved staging and production to trunk-based deployment from the same branch, eliminating a class of bugs caused by environment drift
   - **Outcomes:** ~123K LOC across frontend and edge functions, 201 test files, delivered across 3 months
 - **AI Agent Cost Optimization (2026).** Cut AI subagent spend **70–85%** with a hybrid architecture — cheap OpenRouter models for analytical tasks, Claude Haiku as orchestrator, premium models reserved for high-blast-radius work — with multi-provider failover and pinned model IDs, holding quality on structured tasks.
-- **Open-source & client tooling.** Production Telegram bots (weather intelligence, CRM automation, e-commerce); cross-agent AI orchestration mesh (chorus); plus smaller data-processing and marketing-automation utilities.
+- **Open-source & client tooling.** Production Telegram bots (weather intelligence, CRM automation, e-commerce); open-source AI tooling — chorus (delegation mesh between six AI coding CLIs), session-indexer (per-project semantic memory for Claude Code, SQLite + local embeddings), tumanomir (Go CLI measuring specification ambiguity before AI agents generate code), fix-review (multi-model PR review with a Claude arbiter); plus smaller data-processing and marketing-automation utilities.
 
 **Backend Development & Architecture**
 
