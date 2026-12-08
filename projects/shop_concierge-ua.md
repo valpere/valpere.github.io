@@ -16,7 +16,7 @@ lang_alt: /projects/shop_concierge/
 - [Живе демо в браузері](https://shop.pere.org.ua/demo/?shop=test_sneakers) (тестовий магазин *Sneakers Test UA*)
 - [Живе демо в Telegram](https://t.me/shop_concierge_ua_bot?start=shop_test_sneakers)
 - [Огляд на Telegraph](https://telegra.ph/Pomіchnik-dlya-Telegram-magazinu-247--vіdpovіdaye-po-vashomu-katalogu-і-prijmaye-zamovlennya-12-07)
-- [Як збираються демо: Auto-Demo Factory](/uk/blog/2026/12/08/auto-demo-factory/)
+- [Як збираються демо: Auto-Demo Factory](/blog/2026/12/08/auto-demo-factory/)
 - Контакт: [@val_solo](https://t.me/val_solo)
 
 **Shop Concierge** — AI-помічник для магазинів, які продають через Telegram.
@@ -53,7 +53,7 @@ lang_alt: /projects/shop_concierge/
 
 ## Як це працює
 
-Діалоговий рушій — мультитенантне Go-ядро [v2v](/uk/portfolio/v2v-demo/):
+Діалоговий рушій — мультитенантне Go-ядро [v2v](/portfolio/v2v-demo/):
 engine (`v2v-demo`), Telegram-бот (`v2v-bot`), веб-віджет (`v2v-web`) і
 Mini App (`v2v-tma`), усе за Caddy.
 
