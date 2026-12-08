@@ -1,3 +1,14 @@
+- slug: "shop_concierge"
+  title: "Shop Concierge"
+  title_uk: "Shop Concierge"
+  summary_en: "AI assistant for Telegram shops: answers buyers 24/7 strictly from the shop's own catalog, takes Nova Poshta orders in the chat and alerts the owner. Multi-tenant Go engine; an Auto-Demo Factory turns a public Telegram channel into a personal demo in 1–2 minutes for about $0.01."
+  summary_uk: "AI-помічник для Telegram-магазинів: відповідає покупцям 24/7 строго по каталогу магазину, приймає замовлення з доставкою Новою Поштою прямо в чаті та сповіщає власника. Мультитенантний рушій на Go; Auto-Demo Factory за 1–2 хвилини і близько $0.01 перетворює публічний Telegram-канал на персональне демо."
+  permalink: "/projects/shop_concierge/"
+  hero_image: ""
+  featured: false
+  tech: ["Go", "Telegram Bot API", "Telegram Mini App", "OpenAI", "Caddy", "Python"]
+  links: {}
+
 - slug: "tumanomir"
   title: "Tumanomir"
   title_uk: "Туманомір"
