@@ -1,3 +1,16 @@
+- slug: "ai-sdlc-consultation"
+  category: "ai"
+  client: "ai-sdlc-consultation — AI in the SDLC: Consultation for a CEO and CTO"
+  client_uk: "ai-sdlc-consultation — AI у циклі розробки: консультація для CEO і CTO"
+  role: "AI Consultant"
+  period: "Dec 2026"
+  stack: ["Spec-Driven Development", "AGENTS.md", "CI gates", "Multi-model PR review", "Node.js", "React", "Vue"]
+  summary_en: "Live consultation for the CEO and CTO of a product company with 10 engineers: agentic-first process, spec-driven development with contracts and CI gates, measuring the effect, team roles, the first 90 days of rollout and the risks."
+  summary_uk: "Жива консультація для CEO і CTO продуктової компанії з 10 інженерами: agentic-first процес, spec-driven development з контрактами та CI-гейтами, вимірювання ефекту, ролі в команді, перші 90 днів впровадження та ризики."
+  permalink: "/portfolio/ai-sdlc-consultation/"
+  hero_image_uk: "/portfolio/assets/images/ai-sdlc-consultation/hero-uk-0900x0530.png"
+  hero_image: "/portfolio/assets/images/ai-sdlc-consultation/hero-0900x0530.png"
+
 - slug: "fh-bid-filter"
   category: "ai"
   client: "fh-bid-filter — Freelancehunt Employer Bid Filter: From 100 Bids to a Top-5 Decision Matrix"

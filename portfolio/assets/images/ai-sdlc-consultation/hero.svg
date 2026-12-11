@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="530" font-family="Rubik, Ubuntu, sans-serif">
+<rect width="900" height="530" fill="#ffffff"/><rect width="900" height="150" fill="#168A53"/>
+<text x="40" y="78" font-size="42" font-weight="700" fill="#ffffff">AI in the SDLC</text>
+<text x="40" y="118" font-size="21" fill="#FED74F">Consultation for the CEO and CTO · team of 10 engineers</text><rect x="40" y="180" width="400" height="88" rx="8" fill="#f4f4f1"/><rect x="40" y="180" width="10" height="88" fill="#FED74F"/>
+<text x="74" y="235" font-size="30" font-weight="700" fill="#168A53">1</text>
+<text x="112" y="232" font-size="21" fill="#222222">Agentic-first process</text><rect x="460" y="180" width="400" height="88" rx="8" fill="#f4f4f1"/><rect x="460" y="180" width="10" height="88" fill="#FED74F"/>
+<text x="494" y="235" font-size="30" font-weight="700" fill="#168A53">2</text>
+<text x="532" y="232" font-size="21" fill="#222222">Spec → code → review → release</text><rect x="40" y="288" width="400" height="88" rx="8" fill="#f4f4f1"/><rect x="40" y="288" width="10" height="88" fill="#FED74F"/>
+<text x="74" y="343" font-size="30" font-weight="700" fill="#168A53">3</text>
+<text x="112" y="340" font-size="21" fill="#222222">Measuring the effect</text><rect x="460" y="288" width="400" height="88" rx="8" fill="#f4f4f1"/><rect x="460" y="288" width="10" height="88" fill="#FED74F"/>
+<text x="494" y="343" font-size="30" font-weight="700" fill="#168A53">4</text>
+<text x="532" y="340" font-size="21" fill="#222222">Team and roles</text><rect x="40" y="396" width="400" height="88" rx="8" fill="#f4f4f1"/><rect x="40" y="396" width="10" height="88" fill="#FED74F"/>
+<text x="74" y="451" font-size="30" font-weight="700" fill="#168A53">5</text>
+<text x="112" y="448" font-size="21" fill="#222222">First 90 days</text><rect x="460" y="396" width="400" height="88" rx="8" fill="#f4f4f1"/><rect x="460" y="396" width="10" height="88" fill="#FED74F"/>
+<text x="494" y="451" font-size="30" font-weight="700" fill="#168A53">6</text>
+<text x="532" y="448" font-size="21" fill="#222222">Risks and quality control</text></svg>
