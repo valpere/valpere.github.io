@@ -3,6 +3,8 @@ layout: portfolio-item
 title: "ai-sdlc-consultation — AI у циклі розробки: консультація для керівництва"
 permalink: /portfolio/ai-sdlc-consultation/
 image: /portfolio/assets/images/ai-sdlc-consultation/hero-uk-0900x0530.png
+lang: uk
+lang_alt: /portfolio/ai-sdlc-consultation/
 ---
 
 ## Огляд
