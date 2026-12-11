@@ -2,6 +2,7 @@
 layout: project
 title: Shop Concierge — AI-помічник для Telegram-магазинів
 description: "AI-помічник для Telegram-магазинів: відповідає покупцям 24/7 строго по каталогу магазину, приймає замовлення з доставкою Новою Поштою прямо в чаті й передає складне менеджеру. Живе демо в Telegram і в браузері."
+image: /assets/images/posts/auto-demo-factory/og-card-uk.png
 permalink: /projects/shop_concierge/
 exclude: true
 lang: uk
