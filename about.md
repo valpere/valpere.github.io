@@ -14,7 +14,7 @@ permalink: /about/
 
 ## Overview
 
-AI integration consultant and solutions architect with 20+ years in software engineering. I help companies get AI into production: customer support, document work, CRM, payments and orders. Currently directing engineering and AI workflow integration for a 20+ person product team, while taking on select consulting and integration projects.
+AI integration consultant and solutions architect with 20+ years in software engineering. I help companies get AI into production: customer support, document work, CRM, payments and orders. Today I take on consulting, integration and fractional CTO work; before that I was CTO of an AI-driven SaaS company with a 20+ person engineering team.
 
 **How we start:**
 
