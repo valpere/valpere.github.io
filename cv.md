@@ -6,7 +6,7 @@ permalink: /cv/
 
 # Valentyn Solomko
 
-**Senior Software Engineer / Technical Lead / CTO**
+**AI Integration Consultant & Solutions Architect / Fractional CTO**
 
 ## Contacts
 
@@ -24,6 +24,8 @@ permalink: /cv/
 
 ## Summary
 
+AI integration consultant and solutions architect: takes AI from a business problem to production — RAG assistants, voice agents, CRM, payment and order-system integrations — and hands it over with documentation.
+
 Seasoned **Senior Software Engineer / Technical Lead** with **20+ years of professional experience** designing and delivering enterprise-grade software systems and AI-driven products. Expert in **Go** (3+), **Java** (5+), **Groovy** (6+), **Perl** (20+), and **TypeScript** (1+), with a strong focus on cloud-native development, scalable microservices, and data-intensive automation.
 
 Currently serving as **CTO**, directing technical strategy and AI workflow integration across multi-product SaaS development with a **20+ person engineering team**. Designs and implements AI-assisted engineering workflows — from spec-driven development and multi-model review pipelines to autonomous refactoring and context-engineered AI agents — that measurably accelerate delivery and reduce defect rates. Also engaged as a **Fractional CTO**: independent technical supervision of agencies, freelancers and in-house teams (specification, architecture and PR review, including AI-generated code), technical interviews for key hires, and pre-acquisition technical due diligence of e-commerce and SaaS products.
@@ -32,7 +34,7 @@ Currently building an AI system that creates, tests and runs Shopify ad campaign
 
 Strong cross-functional communicator and problem-solver, passionate about system performance, software quality, and developer productivity.
 
-**Core Competencies:** Go & Java Specialist · AI/ML Integration · AI-Assisted Development · AI-Powered Pair Programming · AI-Augmented Spec-Driven Development · RAG & LLM Integration · Cloud-Native Systems · Automation Engineering · Backend Optimization · DevOps Integration · Microservices · CTO / Executive Engineering Leadership · Fractional CTO & Technical Due Diligence · Team Leadership · Technical Mentorship
+**Core Competencies:** AI Integration Consulting · Solution Architecture · Go & Java Specialist · AI/ML Integration · AI-Assisted Development · AI-Powered Pair Programming · AI-Augmented Spec-Driven Development · RAG & LLM Integration · Cloud-Native Systems · Automation Engineering · Backend Optimization · DevOps Integration · Microservices · CTO / Executive Engineering Leadership · Fractional CTO & Technical Due Diligence · Team Leadership · Technical Mentorship
 
 ---
 
