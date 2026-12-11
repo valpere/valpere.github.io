@@ -1,6 +1,7 @@
 # Ukrainian renderings of portfolio.yml role / period strings, so cards need no *_uk fields.
 # roles: matched per part of a " / "-separated role. periods: plain substring replacements.
 roles:
+  "AI Consultant": "AI-консультант"
   "Solo Creator": "Соло-автор"
   "Solo Engineer": "Соло-інженер"
   "Solo Architect": "Соло-архітектор"
