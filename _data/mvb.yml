@@ -4,6 +4,16 @@
 
 # ──────────────── EVIDENCE-BACKED (from portfolio & blog case studies) ────────────────
 
+- slug: "ai-integration-audit"
+  featured: true
+  category_en: "AI Integration"
+  category_uk: "AI-інтеграція"
+  title_en: "AI Integration: Audit, Pilot, Handover"
+  title_uk: "AI-інтеграція: аудит, пілот, передача"
+  body_en: "Start with one workflow that costs you time or money: support, document handling, CRM, payments or orders. First a paid audit — workflow map, ranked use cases, architecture, cost and risk model. Then a pilot that puts one use case into production, with evaluation and handover documentation. An optional retainer covers monitoring, cost control and the next use cases."
+  body_uk: "Починаємо з одного процесу, який забирає час або гроші: підтримка, документи, CRM, платежі чи замовлення. Спершу платний аудит — карта процесів, пріоритезовані сценарії, архітектура, модель вартості й ризиків. Далі пілот: один сценарій у production, з оцінюванням якості та документацією для передачі. За бажанням — супровід: моніторинг, контроль витрат і наступні сценарії."
+  tech: ["Audit", "RAG", "Integrations", "LLM"]
+
 - slug: "voice-ai-agent"
   featured: true
   category_en: "AI Integration"

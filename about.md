@@ -1,7 +1,7 @@
 ---
 layout: page
 title: About Me
-description: "About Valentyn Solomko: 20+ years in backend engineering, CTO and freelancer; Go, Java, Groovy, Perl, AI-assisted development, bots and automation."
+description: "About Valentyn Solomko: AI integration consultant and solutions architect, 20+ years in backend engineering, fractional CTO."
 permalink: /about/
 ---
 
@@ -14,7 +14,13 @@ permalink: /about/
 
 ## Overview
 
-Senior Software Engineer and CTO with 20+ years of experience. Currently directing engineering and AI workflow integration for a 20+ person product team, while taking on select freelance engagements. Specialized in backend development, rapid MVP launch, AI-assisted development, and bot automation.
+AI integration consultant and solutions architect with 20+ years in software engineering. I help companies get AI into production: customer support, document work, CRM, payments and orders. Currently directing engineering and AI workflow integration for a 20+ person product team, while taking on select consulting and integration projects.
+
+**How we start:**
+
+1. A 30-minute fit call: one workflow with a measurable outcome.
+2. A paid integration audit: workflow map, ranked use cases, architecture, cost and risk.
+3. A pilot: one use case in production, then handover with documentation.
 
 ![What I do: backend automation, AI systems, Telegram bots, IoT and payments, website security](/assets/images/what-i-do-en-1-1230x590.png)
 
