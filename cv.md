@@ -114,6 +114,7 @@ AI integration consulting, solution architecture and fractional CTO engagements:
 **Consulting & Architecture**
 
 - Three-step engagement model: fit call, paid integration audit (workflow map, ranked use cases, architecture, cost and risk model), pilot with one use case in production and handover
+- **AI in the SDLC — executive consultation (Dec 2026).** For the CEO and CTO of a product company with a team of 10 engineers (Node.js, React, Vue): agentic-first process, spec-driven development with contracts, CI gates and multi-model review, how to measure the effect, team roles and the first 90 days of rollout.
 
 **Selected Projects & Outcomes**
 
