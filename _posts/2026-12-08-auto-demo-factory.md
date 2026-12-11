@@ -8,7 +8,7 @@ tags: [go, telegram, ai-agents, e-commerce, llm, automation]
 lang: en
 description: "How a public Telegram shop channel becomes a working AI shop assistant in 1–2 minutes for about a cent: extraction, tenant compilation, guardrails and a smoke test, plus what outreach taught us."
 excerpt: "A demo that answers questions about someone else's products is a weak argument. A demo that already knows the shop's own boots, sizes and delivery terms is a different conversation. Here is the pipeline that builds one in 1–2 minutes for about a cent."
-image: /assets/images/posts/auto-demo-factory/1-en.png
+image: /assets/images/posts/auto-demo-factory/og-card.png
 ---
 
 *Valentyn Solomko · December 2026*
