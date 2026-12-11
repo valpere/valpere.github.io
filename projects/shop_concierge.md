@@ -2,6 +2,7 @@
 layout: project
 title: Shop Concierge — AI Assistant for Telegram Shops
 description: "An AI assistant for Telegram shops that answers buyers 24/7 strictly from the shop's catalog, takes Nova Poshta orders in the chat and hands the rest to a manager. Live demo in Telegram and in the browser."
+image: /projects/assets/images/shop_concierge/og-card.png
 permalink: /projects/shop_concierge/
 exclude: true
 lang: en
