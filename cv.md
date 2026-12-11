@@ -114,7 +114,6 @@ AI integration consulting, solution architecture and fractional CTO engagements:
 **Consulting & Architecture**
 
 - Three-step engagement model: fit call, paid integration audit (workflow map, ranked use cases, architecture, cost and risk model), pilot with one use case in production and handover
-- **AI in the SDLC — executive consultation (Dec 2026).** For the CEO and CTO of a product company with a team of 10 engineers (Node.js, React, Vue): agentic-first process, spec-driven development with contracts, CI gates and multi-model review, how to measure the effect, team roles and the first 90 days of rollout.
 
 **Selected Projects & Outcomes**
 
@@ -123,6 +122,7 @@ AI integration consulting, solution architecture and fractional CTO engagements:
   - Chat operator surface agrees the creative brief and produces preview and final videos (ffmpeg montage, captions checked against the approved script); Meta campaigns are always created paused
   - Closed tool registry: anything that moves money is only a proposal, summarized by Go code rather than the model, with a single `Confirm` caller enforced by an AST test
   - **Outcomes:** every ad gets a ROAS verdict reconciled against real Shopify orders (UTM, order time, variant, allocated amount) instead of the ad pixel; per-variant inventory guard
+- **AI in the SDLC — executive consultation (Dec 2026).** For the CEO and CTO of a product company with a team of 10 engineers (Node.js, React, Vue): agentic-first process, spec-driven development with contracts, CI gates and multi-model review, how to measure the effect, team roles and the first 90 days of rollout.
 - **Shop Concierge — AI assistant for Telegram shops (2026).** Own product: multi-tenant Go dialogue engine, Telegram bot, Mini App and web widget; [live demo](https://shop.pere.org.ua/).
   - Answers buyers strictly from the shop's catalog, takes Nova Poshta orders in the chat and hands the rest to a manager
   - A demo pipeline turns a public Telegram channel into a personal assistant in 1–2 minutes for about $0.01–0.02, with a smoke test and hard cost limits per demo
