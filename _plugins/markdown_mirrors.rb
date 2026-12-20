@@ -63,7 +63,65 @@ module Jekyll
       end
 
       write_cases_json(base, site_url, entries, cases)
-      Jekyll.logger.info "MarkdownMirrors:", "wrote #{count} portfolio .md mirrors and cases.json"
+      count += write_data_pages(site, base, site_url)
+      Jekyll.logger.info "MarkdownMirrors:", "wrote #{count} .md mirrors and cases.json"
+    end
+
+    # Write one mirror: YAML front matter (title, description, url, language) + body.
+    def self.emit(base, rel_path, site_url, lang, url_path, title, description, body)
+      prefix = lang == "uk" ? "/uk" : ""
+      doc = +"---\n"
+      doc << "title: #{title.to_s.to_json}\n"
+      doc << "description: #{description.to_s.strip.to_json}\n"
+      doc << "url: #{site_url}#{prefix}#{url_path}\n"
+      doc << "language: #{lang}\n"
+      doc << "---\n\n# #{title}\n\n#{body.strip}\n"
+      out = File.join(base, prefix, rel_path)
+      FileUtils.mkdir_p(File.dirname(out))
+      File.write(out, doc)
+    end
+
+    # Pages whose copy lives in _data: /audit.md and /uk/audit.md (more are added with their pages).
+    def self.write_data_pages(site, base, site_url)
+      n = 0
+      %w[en uk].each do |l|
+        n += 1 if write_audit(site, base, site_url, l)
+      end
+      n
+    end
+
+    def self.write_audit(site, base, site_url, l)
+      a = site.data["audit"]
+      o = site.data.dig("offer", "audit")
+      return false unless a && o
+
+      lines = []
+      lines << (a["lede_#{l}"]).to_s
+      lines << ""
+      lines << "- **#{l == "uk" ? "Обсяг" : "Scope"}:** #{a["scope_#{l}"]}"
+      lines << "- **#{l == "uk" ? "Термін" : "Time"}:** #{o["days_#{l}"]}"
+      lines << "- **#{l == "uk" ? "Орієнтир ціни" : "Price guide"}:** #{o["currency"]}#{o["price_from"]}–#{o["price_to"]}"
+      lines << ""
+      lines << "## #{a["artifacts_h_#{l}"]}"
+      lines << ""
+      a["artifacts"].each_with_index do |x, i|
+        lines << "#{i + 1}. **#{x["title_#{l}"]}.** #{x["body_#{l}"]}"
+      end
+      lines << ""
+      lines << "## #{a["how_h_#{l}"]}"
+      lines << ""
+      a["how"].each_with_index { |x, i| lines << "#{i + 1}. #{x[l]}" }
+      lines << ""
+      lines << "## FAQ"
+      lines << ""
+      (site.data.dig("faq", "audit") || []).each do |f|
+        lines << "**#{f["q_#{l}"]}** #{f["a_#{l}"]}"
+        lines << ""
+      end
+      title = l == "uk" ? "Технічний аудит автоматизації + PoC" : "Technical Automation Audit + PoC"
+      desc = l == "uk" ? a["lede_uk"] : a["lede_en"]
+      emit(base, "audit.md", site_url, l, "/audit/", title, desc, lines.join("\n"))
+      true
     end
 
     def self.case_summary(c, lang)

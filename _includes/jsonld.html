@@ -1,4 +1,4 @@
-{%- comment -%}Site-level JSON-LD graph (Person + WebSite) on the home page; CreativeWork on portfolio items that have a record in _data/cases.yml. jekyll-seo-tag adds the per-page WebPage block.{%- endcomment -%}
+{%- comment -%}Site-level JSON-LD graph (Person + WebSite) on the home page; CreativeWork on portfolio items that have a record in _data/cases.yml, Service on the audit page, FAQPage on any page with `faq_key:` (from _data/faq.yml, the same data as the visible FAQ). jekyll-seo-tag adds the per-page WebPage block.{%- endcomment -%}
 {%- assign uk = false -%}{%- if site.active_lang == 'uk' -%}{%- assign uk = true -%}{%- endif -%}
 {%- assign base = site.url | append: site.baseurl -%}
 {%- assign lang_prefix = '' -%}{%- if uk -%}{%- assign lang_prefix = '/uk' -%}{%- endif -%}
@@ -54,4 +54,44 @@
 }
 </script>
 {%- endif -%}
+{%- endif -%}
+{%- if page.layout == 'audit' -%}
+{%- assign au = site.data.audit -%}{%- assign of = site.data.offer.audit -%}
+{%- capture svc_desc -%}{%- if uk -%}{{ page.description_uk }}{%- else -%}{{ page.description }}{%- endif -%}{%- endcapture -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "{{ base }}{{ lang_prefix }}{{ page.permalink }}#service",
+  "name": {% if uk %}{{ page.title_uk | jsonify }}{% else %}{{ page.title | jsonify }}{% endif %},
+  "serviceType": "Technical automation audit with a working proof of concept",
+  "description": {{ svc_desc | jsonify }},
+  "url": "{{ base }}{{ lang_prefix }}{{ page.permalink }}",
+  "inLanguage": "{{ site.active_lang | default: 'en' }}",
+  "provider": { "@id": "{{ base }}/#person" },
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "EUR",
+    "lowPrice": "{{ of.price_from }}",
+    "highPrice": "{{ of.price_to }}"
+  }
+}
+</script>
+{%- endif -%}
+{%- if page.faq_key -%}
+{%- assign faq_items = site.data.faq[page.faq_key] -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "{{ site.active_lang | default: 'en' }}",
+  "mainEntity": [{% for f in faq_items %}
+    {
+      "@type": "Question",
+      "name": {% if uk %}{{ f.q_uk | jsonify }}{% else %}{{ f.q_en | jsonify }}{% endif %},
+      "acceptedAnswer": { "@type": "Answer", "text": {% if uk %}{{ f.a_uk | jsonify }}{% else %}{{ f.a_en | jsonify }}{% endif %} }
+    }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>
 {%- endif -%}
