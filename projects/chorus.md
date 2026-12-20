@@ -60,7 +60,7 @@ Ask five different agents to review the same diff independently, each with a dif
 /claude:review   — security and correctness
 ```
 
-Different models have genuinely different failure modes. One may miss an edge case another catches. chorus provides the raw material; judgment stays with you.
+Different models have different failure modes. One may miss an edge case another catches. chorus provides the raw material; judgment stays with you.
 
 OpenCode participates in the full 6×6 mesh but is excluded from parallel workflow patterns — its TUI stdout isn't capturable programmatically.
 

@@ -120,7 +120,7 @@ count to a flat 14 allocs/op — a full `check` on a 1MB spec completes in
 v0.1: `check`, `measure`, `gate`, `calibrate`, and `label` are all
 implemented and work end-to-end — 66 commits, 64 merged PRs, zero
 reverts over 25 days of development. No tags exist yet; the version is
-honestly marked `-dev`, not claimed as a release.
+marked `-dev`, not claimed as a release.
 
 **What's still open, by the project's own account:** no real labeled
 corpus exists yet for `calibrate` to correlate against, so the default
@@ -131,7 +131,7 @@ instrument, and three consecutive runs produced verdicts ranging from
 been tested; OpenAI/Anthropic backends aren't built. Only one projection
 (Go type definitions) is implemented, so v0.1 is Go-specific. The full
 [deep-dive article](/blog/2026/07/28/tumanomir/) walks through the
-evidence, the benchmarks, and an honest "ladder of claims" table
+evidence, the benchmarks, and a "ladder of claims" table
 separating what's proven from what's still a hypothesis.
 
 Open source, Apache 2.0 licensed.

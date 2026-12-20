@@ -13,7 +13,7 @@ image: /assets/images/posts/cognitive-proof-of-work/1-en.png
 
 *Valentyn Solomko · September 2026*
 
-> **One-line thesis:** AI detectors lose the arms race by construction — the fix isn't better text classification, it's inverting the cost asymmetry: making interaction with a submission more expensive for the generator than for the genuine practitioner.
+> **One-line thesis:** AI detectors lose the arms race by construction — the fix isn't better text classification, it's inverting the cost asymmetry: making interaction with a submission more expensive for the generator than for the practitioner.
 
 ---
 
@@ -100,7 +100,7 @@ The defense mechanism works like a **"CI/CD pipeline for inbound messages"**:
 Before porting Cognitive Proof-of-Work into a new domain, check four conditions hold at once — not three out of four, all four:
 
 1. The cost to generate a submission/report approaches zero, while the cost to read and evaluate it is real human time.
-2. There's one narrow, domain-specific question, cheap to answer for someone who genuinely knows the domain and expensive or invisible to a generate-and-forget pipeline.
+2. There's one narrow, domain-specific question, cheap to answer for someone who knows the domain and expensive or invisible to a generate-and-forget pipeline.
 3. The cost of a false rejection is acceptable.
 4. The value of a single interaction is high enough to justify a bespoke, case-specific question.
 
@@ -153,7 +153,7 @@ For the filter to avoid becoming a toxic obstacle itself, it needs to follow fou
 
    *Bad:* "What transaction isolation levels do you know?" (an LLM will happily generate a five-page lecture).
    *Good:* "We have a 100M-row table, 99% inserts, 1% range-scan selects by date. Which index creates more disk overhead here: a hash index or a B-tree? One sentence."
-2. **Timing analysis.** A three-second answer with a wall of text is an automated script. A twelve-minute wait followed by two concrete lines is a real engineer who actually read the context and formed an opinion.
+2. **Timing analysis.** A three-second answer with a wall of text is an automated script. A twelve-minute wait followed by two concrete lines is a real engineer who read the context and formed an opinion.
 3. **Fluff-stripping / structure detection.** Template-driven bots can't write tersely when directly asked about a technical tradeoff. If, after stripping greeting boilerplate and generic filler, 5% of the content remains, the applicant drops to the back of the queue.
 4. **Contextual respect.** The message shouldn't read like a bureaucratic interrogation. It should be phrased as coming from a technical lead who respects the candidate's time and gets straight to the engineering substance.
 

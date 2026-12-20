@@ -38,7 +38,7 @@ A spec does not need to be elaborate. For a single task it might be four bullet 
 - Return 200 on success, 400 on invalid signature, 500 on internal error
 ```
 
-That spec constrains the AI to what you actually want. Without it, the model will make choices — about error handling, about what to log, about whether to add a retry queue — and some of those choices will be wrong for your context.
+That spec constrains the AI to what you want. Without it, the model will make choices — about error handling, about what to log, about whether to add a retry queue — and some of those choices will be wrong for your context.
 
 ## Review Still Matters
 
@@ -69,4 +69,4 @@ There are categories of code where AI assistance is actively harmful:
 
 **Regulatory compliance logic.** Tax calculations, GDPR right-to-erasure implementation, financial rounding rules. The consequences of getting these wrong are not a debugging session; they are legal or financial exposure. Understand the spec yourself.
 
-AI is a genuine productivity multiplier for the large majority of implementation work that is routine. The discipline is knowing which parts are not routine.
+AI is a productivity multiplier for the large majority of implementation work that is routine. The discipline is knowing which parts are not routine.
