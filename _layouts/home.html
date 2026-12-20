@@ -26,17 +26,6 @@ layout: default
   {% endif %}
 </section>
 
-<section class="t-dark" aria-labelledby="what-heading">
-  <div class="t-wrap">
-    <h2 class="t-slab t-sec" id="what-heading">{% if uk %}Що я роблю{% else %}What I do{% endif %}</h2>
-    <div class="t-what">
-      {% for w in hm.what %}
-      <div><h3>{% if uk %}{{ w.title_uk }}{% else %}{{ w.title_en }}{% endif %}</h3><p>{% if uk %}{{ w.body_uk }}{% else %}{{ w.body_en }}{% endif %}</p></div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
 <section class="t-wrap t-block" aria-labelledby="dogfood-heading">
   <h2 class="t-slab t-sec" id="dogfood-heading">{% if uk %}{{ hm.dogfood_h_uk }}{% else %}{{ hm.dogfood_h_en }}{% endif %}</h2>
   <p class="t-lede t-lede--tight">{% if uk %}{{ hm.dogfood_lede_uk }}{% else %}{{ hm.dogfood_lede_en }}{% endif %}</p>
@@ -50,18 +39,37 @@ layout: default
   </div>
 </section>
 
+<section class="t-wrap t-block" aria-labelledby="cases-heading">
+  <div class="t-sec-head"><h2 class="t-slab t-sec" id="cases-heading">{% if uk %}{{ hm.cases_h_uk }}{% else %}{{ hm.cases_h_en }}{% endif %}</h2><a class="t-more" href="{{ '/portfolio/' | relative_url }}">{% if uk %}{{ hm.cases_all_uk }}{% else %}{{ hm.cases_all_en }}{% endif %} ({{ site.data.portfolio.size }}) →</a></div>
+  <div class="t-grid t-home-cases">
+    {% for c in site.data.cases %}{% assign pf = site.data.portfolio | where: "slug", c.slug | first %}
+    <div class="t-card">
+      <h3><a href="{{ pf.permalink | relative_url }}">{% if uk %}{{ pf.client_uk | default: pf.client | split: ' — ' | last }}{% else %}{{ pf.client | split: ' — ' | last }}{% endif %}</a></h3>
+      <p class="t-sum">{% if uk %}{{ c.problem_uk }}{% else %}{{ c.problem_en }}{% endif %}</p>
+      <p class="t-home-outcome">{% if uk %}{{ c.outcome_uk }}{% else %}{{ c.outcome_en }}{% endif %}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% include cta-band.html %}
+
+<section class="t-dark" aria-labelledby="what-heading">
+  <div class="t-wrap">
+    <h2 class="t-slab t-sec" id="what-heading">{% if uk %}Що я роблю{% else %}What I do{% endif %}</h2>
+    <div class="t-what">
+      {% for w in hm.what %}
+      <div><h3>{% if uk %}{{ w.title_uk }}{% else %}{{ w.title_en }}{% endif %}</h3><p>{% if uk %}{{ w.body_uk }}{% else %}{{ w.body_en }}{% endif %}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
 <section class="t-wrap t-block" aria-labelledby="how-heading">
   <h2 class="t-slab t-sec" id="how-heading">{% if uk %}{{ hm.how_h_uk }}{% else %}{{ hm.how_h_en }}{% endif %}</h2>
   <ol class="t-steps t-steps--three">
     {% for h in hm.how %}<li><strong>{% if uk %}{{ h.title_uk }}{% else %}{{ h.title_en }}{% endif %}</strong> {% if uk %}{{ h.body_uk }}{% else %}{{ h.body_en }}{% endif %}</li>{% endfor %}
   </ol>
-</section>
-
-<section class="t-wrap t-block">
-  <div class="t-sec-head"><h2 class="t-slab t-sec">{% if uk %}Обрані роботи{% else %}Selected work{% endif %}</h2><a class="t-more" href="{{ '/portfolio/' | relative_url }}">{% if uk %}Усі{% else %}All{% endif %} →</a></div>
-  <div class="t-grid">
-    {% for item in site.data.portfolio limit: 6 %}{% include town-card.html item=item %}{% endfor %}
-  </div>
 </section>
 
 <section class="t-wrap t-block">
@@ -75,6 +83,8 @@ layout: default
   <h2 class="t-slab t-sec" id="faq-heading">{% if uk %}{{ hm.faq_h_uk }}{% else %}{{ hm.faq_h_en }}{% endif %}</h2>
   {% include faq-block.html key="home" %}
 </section>
+
+{% include cta-band.html %}
 
 {% if site.posts.size > 0 %}
 <section class="t-wrap t-block t-end">

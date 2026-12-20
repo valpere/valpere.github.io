@@ -143,6 +143,15 @@ module Jekyll
         lines << "- **#{name}:** #{d["body_#{l}"]}"
       end
       lines << ""
+      lines << "## #{h["cases_h_#{l}"]}"
+      lines << ""
+      portfolio = (site.data["portfolio"] || []).to_h { |x| [x["slug"], x] }
+      (site.data["cases"] || []).each do |c|
+        item = portfolio[c["slug"]]
+        title = (l == "uk" ? (item["client_uk"] || item["client"]) : item["client"]).to_s.split(" — ", 2).last
+        lines << "- **[#{title}](#{site_url}#{prefix}#{item["permalink"]}):** #{c["outcome_#{l}"]}"
+      end
+      lines << ""
       lines << "## #{h["how_h_#{l}"]}"
       lines << ""
       h["how"].each_with_index { |x, i| lines << "#{i + 1}. **#{x["title_#{l}"]}.** #{x["body_#{l}"]}" }

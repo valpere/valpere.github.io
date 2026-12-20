@@ -1,0 +1,14 @@
+{%- comment -%}Repeated call to action: express scan + audit. Used on the home page after the cases and after the FAQ.{%- endcomment -%}
+{%- assign uk = false -%}{%- if site.active_lang == 'uk' -%}{%- assign uk = true -%}{%- endif -%}
+{%- assign hm = site.data.home -%}
+<section class="t-wrap t-block">
+  <div class="t-panel t-final">
+    <h2 class="t-slab">{% if uk %}{{ hm.cta_h_uk }}{% else %}{{ hm.cta_h_en }}{% endif %}</h2>
+    <p>{% if uk %}{{ hm.cta_body_uk }}{% else %}{{ hm.cta_body_en }}{% endif %}</p>
+    <div class="t-cta">
+      <a class="t-pill t-pill--solid t-pill--big" href="{{ '/scan/' | relative_url }}">{% if uk %}Експрес-скан процесу{% else %}Express process scan{% endif %} →</a>
+      <a class="t-pill t-pill--ghost t-pill--big" href="{{ '/audit/' | relative_url }}">{% if uk %}Замовити аудит + PoC{% else %}Order the audit + PoC{% endif %}</a>
+    </div>
+    <p class="t-micro">{% if uk %}{{ site.data.scan.ui.micro_uk }}{% else %}{{ site.data.scan.ui.micro_en }}{% endif %}</p>
+  </div>
+</section>
