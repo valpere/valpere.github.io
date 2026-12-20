@@ -11,6 +11,7 @@
 # :post_write once per language and every run writes the same files.
 # GH Pages safe: no external gem requires.
 
+require "json"
 require "yaml"
 require "fileutils"
 
