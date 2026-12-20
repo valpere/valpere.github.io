@@ -18,6 +18,12 @@ Languages: English (default), Ukrainian (`/uk/`). Portfolio pages have clean Mar
 - [Projects]({{ site.url }}/projects/) · [Проєкти]({{ site.url }}/uk/projects/)
 - [About]({{ site.url }}/about/) · [Про мене]({{ site.url }}/uk/about/)
 
+## Key cases (structured: pain, flow, net-ROI formula, outcome)
+
+Machine-readable records of all of them: [{{ site.url }}/cases.json]({{ site.url }}/cases.json).
+{% for c in site.data.cases %}{% assign pf = site.data.portfolio | where: "slug", c.slug | first %}
+- [{{ pf.client | split: ' — ' | first }}]({{ site.url }}{{ pf.permalink }}) ([uk]({{ site.url }}/uk{{ pf.permalink }})): {{ c.flow_en }}. ROI: {{ c.roi_formula_en }}.{% endfor %}
+
 ## Portfolio (all cases)
 {% for item in site.data.portfolio %}
 - [{{ item.client | split: ' — ' | first }}]({{ site.url }}{{ item.permalink }}) ([uk]({{ site.url }}/uk{{ item.permalink }})): {{ item.summary_en | strip_newlines | truncate: 200 }}{% endfor %}

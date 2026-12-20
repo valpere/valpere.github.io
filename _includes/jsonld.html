@@ -1,4 +1,4 @@
-{%- comment -%}Site-level JSON-LD graph (Person + WebSite) on the home page; jekyll-seo-tag adds the per-page WebPage block.{%- endcomment -%}
+{%- comment -%}Site-level JSON-LD graph (Person + WebSite) on the home page; CreativeWork on portfolio items that have a record in _data/cases.yml. jekyll-seo-tag adds the per-page WebPage block.{%- endcomment -%}
 {%- assign uk = false -%}{%- if site.active_lang == 'uk' -%}{%- assign uk = true -%}{%- endif -%}
 {%- assign base = site.url | append: site.baseurl -%}
 {%- assign lang_prefix = '' -%}{%- if uk -%}{%- assign lang_prefix = '/uk' -%}{%- endif -%}
@@ -33,4 +33,25 @@
   ]
 }
 </script>
+{%- endif -%}
+{%- if page.layout == 'portfolio-item' -%}
+{%- assign pf_item = site.data.portfolio | where: "permalink", page.permalink | first -%}
+{%- assign pf_case = site.data.cases | where: "slug", pf_item.slug | first -%}
+{%- if pf_case -%}
+{%- if uk -%}{%- assign cw_desc = pf_case.outcome_uk -%}{%- else -%}{%- assign cw_desc = pf_case.outcome_en -%}{%- endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "@id": "{{ base }}{{ lang_prefix }}{{ page.permalink }}#case",
+  "name": {{ page.title | jsonify }},
+  "description": {{ cw_desc | jsonify }},
+  "url": "{{ base }}{{ lang_prefix }}{{ page.permalink }}",
+  "inLanguage": "{{ site.active_lang | default: 'en' }}",
+  "genre": {{ pf_case.process_type | jsonify }},
+  "keywords": {{ pf_case.systems | join: ", " | jsonify }},
+  "author": { "@id": "{{ base }}/#person" }
+}
+</script>
+{%- endif -%}
 {%- endif -%}

@@ -1,0 +1,45 @@
+{%- comment -%}Structured case summary for a portfolio item. Param: case (a record from _data/cases.yml).{%- endcomment -%}
+{%- assign uk = false -%}{%- if site.active_lang == 'uk' -%}{%- assign uk = true -%}{%- endif -%}
+{%- assign c = include.case -%}
+{%- if uk -%}
+  {%- assign problem = c.problem_uk -%}{%- assign flow = c.flow_uk -%}{%- assign roi = c.roi_formula_uk -%}{%- assign outcome = c.outcome_uk -%}{%- assign guarantees = c.guarantees_uk -%}
+  {%- assign ex_status = c.example.status_uk -%}{%- assign ex_event = c.example.event_uk -%}{%- assign ex_action = c.example.action_uk -%}
+{%- else -%}
+  {%- assign problem = c.problem_en -%}{%- assign flow = c.flow_en -%}{%- assign roi = c.roi_formula_en -%}{%- assign outcome = c.outcome_en -%}{%- assign guarantees = c.guarantees_en -%}
+  {%- assign ex_status = c.example.status_en -%}{%- assign ex_event = c.example.event_en -%}{%- assign ex_action = c.example.action_en -%}
+{%- endif -%}
+<section class="t-wrap t-case" aria-label="{% if uk %}Кейс коротко{% else %}Case at a glance{% endif %}">
+  <div class="t-case-grid">
+    <div class="t-case-cell">
+      <h2 class="t-case-h">{% if uk %}Бізнес-біль{% else %}Business pain{% endif %}</h2>
+      <p>{{ problem }}</p>
+    </div>
+    <div class="t-case-cell">
+      <h2 class="t-case-h">{% if uk %}Результат{% else %}Outcome{% endif %}</h2>
+      <p>{{ outcome }}</p>
+    </div>
+    <div class="t-case-cell t-case-wide">
+      <h2 class="t-case-h">{% if uk %}Потік{% else %}Flow{% endif %}</h2>
+      <ol class="t-flow">{% assign steps = flow | split: ' → ' %}{% for s in steps %}<li>{{ s }}</li>{% endfor %}</ol>
+    </div>
+    <div class="t-case-cell">
+      <h2 class="t-case-h">{% if uk %}Чистий ROI: формула{% else %}Net ROI: the formula{% endif %}</h2>
+      <p class="t-formula">{{ roi }}</p>
+      <p class="t-case-note">{% if uk %}Підставте власні цифри: формула перевіряється арифметикою.{% else %}Plug in your own numbers: the formula is plain arithmetic.{% endif %}</p>
+    </div>
+    <div class="t-case-cell">
+      <h2 class="t-case-h">{% if uk %}Приклад результату в роботі{% else %}Example of the result at work{% endif %}</h2>
+      <div class="t-example">
+        <p class="t-example-status">{{ ex_status }}</p>
+        <dl>
+          <div><dt>{% if uk %}Подія{% else %}Event{% endif %}</dt><dd>{{ ex_event }}</dd></div>
+          <div><dt>{% if uk %}Дія системи{% else %}System action{% endif %}</dt><dd>{{ ex_action }}</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="t-case-cell t-case-wide">
+      <h2 class="t-case-h">{% if uk %}Технічні гарантії{% else %}Technical guarantees{% endif %}</h2>
+      <ul class="t-tags">{% for g in guarantees %}<li>{{ g }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
