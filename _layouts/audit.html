@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{% assign uk = false %}{% if site.active_lang == 'uk' %}{% assign uk = true %}{% endif %}
+{% assign a = site.data.audit %}{% assign o = site.data.offer.audit %}
+<section class="t-wrap t-page-head">
+  <p class="t-eyebrow">{% if uk %}{{ a.eyebrow_uk }}{% else %}{{ a.eyebrow_en }}{% endif %}</p>
+  <h1 class="t-slab">{% if uk %}{{ a.h1_uk }}{% else %}{{ a.h1_en }}{% endif %}</h1>
+  <p class="t-lede">{% if uk %}{{ a.lede_uk }}{% else %}{{ a.lede_en }}{% endif %}</p>
+  <dl class="t-facts">
+    <div><dt>{% if uk %}Обсяг{% else %}Scope{% endif %}</dt><dd>{% if uk %}{{ a.scope_uk }}{% else %}{{ a.scope_en }}{% endif %}</dd></div>
+    <div><dt>{% if uk %}Термін{% else %}Time{% endif %}</dt><dd>{% if uk %}{{ o.days_uk }}{% else %}{{ o.days_en }}{% endif %}</dd></div>
+    <div><dt>{% if uk %}Орієнтир ціни{% else %}Price guide{% endif %}</dt><dd>{{ o.currency }}{{ o.price_from }}–{{ o.price_to }}</dd></div>
+  </dl>
+  <div class="t-cta">
+    <a class="t-pill t-pill--solid t-pill--big" href="{{ site.data.social.telegram.url }}" target="_blank" rel="noopener noreferrer">{% if uk %}Знайомство · 15 хв{% else %}Intro call · 15 min{% endif %} →</a>
+    <a class="t-pill t-pill--ghost t-pill--big" href="{{ '/scan/' | relative_url }}">{% if uk %}Спершу експрес-скан{% else %}Try the express scan first{% endif %}</a>
+  </div>
+</section>
+
+<section class="t-wrap t-block" aria-labelledby="artifacts-heading">
+  <h2 class="t-slab t-sec" id="artifacts-heading">{% if uk %}{{ a.artifacts_h_uk }}{% else %}{{ a.artifacts_h_en }}{% endif %}</h2>
+  <ol class="t-artifacts">
+    {% for x in a.artifacts %}<li><h3>{% if uk %}{{ x.title_uk }}{% else %}{{ x.title_en }}{% endif %}</h3><p>{% if uk %}{{ x.body_uk }}{% else %}{{ x.body_en }}{% endif %}</p></li>{% endfor %}
+  </ol>
+</section>
+
+<section class="t-wrap t-block" aria-labelledby="how-heading">
+  <h2 class="t-slab t-sec" id="how-heading">{% if uk %}{{ a.how_h_uk }}{% else %}{{ a.how_h_en }}{% endif %}</h2>
+  <ol class="t-steps">
+    {% for s in a.how %}<li>{% if uk %}{{ s.uk }}{% else %}{{ s.en }}{% endif %}</li>{% endfor %}
+  </ol>
+</section>
+
+<section class="t-wrap t-block" aria-labelledby="faq-heading">
+  <h2 class="t-slab t-sec" id="faq-heading">FAQ</h2>
+  {% include faq-block.html key="audit" %}
+</section>
+
+<section class="t-wrap t-block t-end">
+  <div class="t-panel t-final">
+    <h2 class="t-slab">{% if uk %}{{ a.cta_h_uk }}{% else %}{{ a.cta_h_en }}{% endif %}</h2>
+    <p>{% if uk %}{{ a.cta_body_uk }}{% else %}{{ a.cta_body_en }}{% endif %}</p>
+    <a class="t-pill t-pill--solid t-pill--big" href="{{ site.data.social.telegram.url }}" target="_blank" rel="noopener noreferrer">Telegram {{ site.data.social.telegram.handle }} →</a>
+  </div>
+</section>

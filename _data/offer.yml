@@ -1,0 +1,8 @@
+# The audit offer, one place for every page that quotes it (/audit/, home, /scan/, vertical pages, llms.txt, mirrors).
+# The price is a working guideline: change it here and every page follows.
+audit:
+  currency: "€"
+  price_from: 200
+  price_to: 400
+  days_en: "2–3 working days"
+  days_uk: "2–3 робочі дні"

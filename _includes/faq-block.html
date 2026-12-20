@@ -1,0 +1,11 @@
+{%- comment -%}Visible FAQ from _data/faq.yml. Param: key. The FAQPage JSON-LD in jsonld.html reads the same data.{%- endcomment -%}
+{%- assign uk = false -%}{%- if site.active_lang == 'uk' -%}{%- assign uk = true -%}{%- endif -%}
+{%- assign items = site.data.faq[include.key] -%}
+<div class="t-faq">
+  {%- for f in items %}
+  <details class="t-faq-item">
+    <summary>{% if uk %}{{ f.q_uk }}{% else %}{{ f.q_en }}{% endif %}</summary>
+    <p>{% if uk %}{{ f.a_uk }}{% else %}{{ f.a_en }}{% endif %}</p>
+  </details>
+  {%- endfor %}
+</div>

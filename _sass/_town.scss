@@ -221,6 +221,27 @@ h1.t-slab { font-size: clamp(44px, 7.4vw, 104px); line-height: 1.02; font-weight
 .t-example dd { color: var(--t-ink); font-size: 14px; }
 @media (max-width: 767px) { .t-case-grid { grid-template-columns: 1fr; } }
 
+/* audit / FAQ / steps (layout: audit, _includes/faq-block.html) */
+.t-artifacts { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; counter-reset: art; margin-top: 28px; }
+.t-artifacts li { counter-increment: art; background: var(--t-panel); border: 1px solid var(--t-line); border-radius: var(--t-r-m); padding: 22px 24px; }
+.t-artifacts li::before { content: counter(art, decimal-leading-zero); display: block; font: 200 28px/1 var(--t-slab); color: var(--t-accent); margin-bottom: 10px; }
+.t-artifacts h3 { font: 400 20px/1.25 var(--t-slab); margin-bottom: 8px; }
+.t-artifacts p { color: var(--t-ink-2); font-size: 15px; }
+.t-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; margin-top: 28px; }
+.t-steps li { counter-increment: step; border-top: 2px solid var(--t-accent); padding-top: 14px; color: var(--t-ink-2); }
+.t-steps li::before { content: counter(step, decimal-leading-zero); display: block; font: 200 22px/1 var(--t-slab); color: var(--t-ink); margin-bottom: 8px; }
+.t-faq { margin-top: 24px; max-width: 80ch; border-top: 1px solid var(--t-line); }
+.t-faq-item { border-bottom: 1px solid var(--t-line); padding: 16px 0; }
+.t-faq-item summary { cursor: pointer; font: 400 18px/1.35 var(--t-slab); color: var(--t-ink); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.t-faq-item summary::-webkit-details-marker { display: none; }
+.t-faq-item summary::after { content: "+"; color: var(--t-accent); font-size: 22px; line-height: 1; }
+.t-faq-item[open] summary::after { content: "−"; }
+.t-faq-item p { margin-top: 10px; color: var(--t-ink-2); line-height: 1.65; }
+.t-final { display: grid; gap: 14px; justify-items: start; }
+.t-final p { color: var(--t-ink-2); max-width: 60ch; }
+@media (max-width: 1023px) { .t-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 767px) { .t-artifacts, .t-steps { grid-template-columns: 1fr; } }
+
 /* footer */
 .t-foot { background: var(--t-panel); border-top: 1px solid var(--t-line); padding-block: 48px; color: var(--t-ink); font: 400 15px/1.55 var(--t-sans); }
 .t-foot-grid { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 32px; align-items: start; }
