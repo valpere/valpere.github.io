@@ -23,6 +23,8 @@ layout: default
   {% if item.stack %}<ul class="t-tags t-stack">{% for t in item.stack %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
   {% endif %}
 </section>
+{% assign case = site.data.cases | where: "slug", item.slug | first %}
+{% if case %}{% include case-block.html case=case %}{% endif %}
 <section class="t-wrap">
   {% if item_hero and item_hero != "" %}<img src="{{ item_hero | relative_url }}" alt="{{ page.title }}" class="t-hero-img" loading="lazy">{% endif %}
   <article class="t-prose">

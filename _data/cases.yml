@@ -1,0 +1,182 @@
+# Repackaged top cases: one structured record per case, joined to _data/portfolio.yml by `slug`.
+# Single source of truth for: the case block on /portfolio/<slug>/ (_includes/case-block.html),
+# CreativeWork JSON-LD, /cases.json, the .md mirrors, /llms.txt and the /scan/ recommendations.
+# url_en / url_uk are derived from the portfolio permalink (EN: <permalink>, UK: /uk<permalink>).
+# `roi_formula` is arithmetic the client fills in with their own numbers; no figure here is a promise.
+# `outcome` only repeats results already measured and published on the case page.
+# `vertical` ties the case to a /for/<vertical>/ page; `process` / `systems_tags` / `industry` feed the /scan/ matching.
+
+- slug: crmbridge
+  id: crmbridge
+  industry: ecommerce
+  process_type: crm-integration
+  vertical: ecommerce-crm
+  scan_tags: [crm, orders, telephony, parcels, telegram]
+  systems: ["SalesDrive CRM", "Binotel", "Nova Poshta", "Telegram", "Go", "SQLite"]
+  problem_en: "Managers re-type orders into the CRM, check parcels one by one and miss calls; a site retry or a lost CRM reply creates duplicate deals."
+  problem_uk: "Менеджери вручну переносять замовлення в CRM, по одній перевіряють посилки й пропускають дзвінки; повторний запит сайту чи втрачена відповідь CRM створює дублі угод."
+  flow_en: "Order from the shop or Telegram bot → outbox with an idempotency key → one deal in SalesDrive → parcel status moves the deal and messages the customer"
+  flow_uk: "Замовлення з магазину чи Telegram-бота → outbox з ключем ідемпотентності → одна угода в SalesDrive → статус посилки рухає угоду й пише клієнту"
+  roi_formula_en: "orders per month × (minutes to enter an order + minutes to check its parcel) ÷ 60 × hourly rate − hosting and support = net monthly effect"
+  roi_formula_uk: "замовлень на місяць × (хвилин на внесення замовлення + хвилин на перевірку посилки) ÷ 60 × вартість години − хостинг і підтримка = чистий ефект за місяць"
+  outcome_en: "One deal per order even when the site retries or the CRM loses a reply; 250 tracked parcels take 3 Nova Poshta requests; statuses 5 → 7 → 5 → 7 → 9 give one message per stage and never move a deal back."
+  outcome_uk: "Одна угода на замовлення, навіть коли сайт повторює запит чи CRM губить відповідь; 250 посилок — 3 запити до Нової Пошти; статуси 5 → 7 → 5 → 7 → 9 дають по одному повідомленню на етап і ніколи не відкочують угоду."
+  example:
+    status_en: "Deal: awaiting pickup"
+    status_uk: "Угода: очікує на відділенні"
+    event_en: "Parcel status changed: arrived at the branch"
+    event_uk: "Статус посилки змінився: прибула у відділення"
+    action_en: "Deal moved forward once, customer messaged once, the manager's next call shows the caller card"
+    action_uk: "Угода просунулась один раз, клієнту надійшло одне повідомлення, наступний дзвінок показує менеджеру картку клієнта"
+  guarantees_en: ["Order id as idempotency key; outbox with backoff", "Lookup by external id before any re-create", "Parcel status is forward-only", "25 tests under the race detector"]
+  guarantees_uk: ["Id замовлення як ключ ідемпотентності; outbox з backoff", "Пошук за зовнішнім id перед будь-яким повторним створенням", "Статус посилки рухається лише вперед", "25 тестів під детектором гонок"]
+
+- slug: fiscalgate
+  id: fiscalgate
+  industry: ecommerce
+  process_type: payments-fiscalization
+  vertical: ecommerce-crm
+  scan_tags: [payments, receipts, orders, webhooks]
+  systems: ["Checkbox PRRO", "Monobank", "LiqPay", "Go", "SQLite"]
+  problem_en: "Fiscal receipts are issued by hand after each payment; provider webhooks arrive twice and register replies get lost, so receipts are missed or doubled."
+  problem_uk: "Фіскальні чеки пробивають вручну після кожної оплати; вебхуки платіжних систем приходять двічі, а відповіді каси губляться, тож чеки пропускаються або дублюються."
+  flow_en: "Payment confirmed (Monobank, LiqPay or cash on delivery) → one fiscal job queued in the same transaction → Checkbox receipt under our own UUID → receipt link to the customer"
+  flow_uk: "Оплату підтверджено (Monobank, LiqPay або післяплата) → одне фіскальне завдання в тій самій транзакції → чек у Checkbox під нашим UUID → посилання на чек клієнту"
+  roi_formula_en: "paid orders per month × minutes to issue a receipt by hand ÷ 60 × hourly rate − Checkbox, hosting and support = net monthly effect (a missed or doubled receipt is a risk this also removes)"
+  roi_formula_uk: "оплачених замовлень на місяць × хвилин на ручне пробиття чека ÷ 60 × вартість години − Checkbox, хостинг і підтримка = чистий ефект за місяць (пропущений чи подвійний чек — ризик, який це теж знімає)"
+  outcome_en: "300 orders × 4 concurrent webhook copies produce exactly 300 receipts; a lost register reply never doubles a receipt; prepayment plus cash on delivery becomes one receipt with two tenders."
+  outcome_uk: "300 замовлень × 4 паралельні копії вебхука дають рівно 300 чеків; втрачена відповідь каси ніколи не подвоює чек; передоплата плюс післяплата стає одним чеком із двома способами оплати."
+  example:
+    status_en: "Receipt: issued"
+    status_uk: "Чек: пробито"
+    event_en: "Monobank webhook received twice for the same payment"
+    event_uk: "Вебхук Monobank прийшов двічі на одну оплату"
+    action_en: "One receipt in Checkbox, the second copy is a no-op, the customer gets one receipt link"
+    action_uk: "Один чек у Checkbox, друга копія нічого не змінює, клієнт отримує одне посилання на чек"
+  guarantees_en: ["Unique (provider, payment id) key", "Our own UUID as receipt id; lookup before any retry", "Backoff, visible failed state and a requeue endpoint", "26 tests under the race detector"]
+  guarantees_uk: ["Унікальний ключ (провайдер, id платежу)", "Власний UUID як id чека; пошук перед будь-яким повтором", "Backoff, видимий стан failed і ендпоінт повторної постановки", "26 тестів під детектором гонок"]
+
+- slug: feedsync
+  id: feedsync
+  industry: ecommerce
+  process_type: catalog-sync
+  vertical: ecommerce-crm
+  scan_tags: [catalog, feeds, marketplaces, prices]
+  systems: ["Rozetka", "Prom.ua", "OpenCart", "YML / XML / CSV / JSON feeds", "Go", "MySQL"]
+  problem_en: "Supplier price feeds are fixed and uploaded to marketplaces by hand; a few bad offers make a marketplace reject or silently drop the whole list."
+  problem_uk: "Прайс-фіди постачальників правлять і вивантажують на маркетплейси вручну; кілька поганих позицій — і маркетплейс відхиляє або мовчки відкидає весь прайс."
+  flow_en: "Supplier feed (YML/XML, CSV, JSON) → streaming transform with markup rules → independent re-validation of the finished file → atomic publish to Rozetka and Prom.ua, plus OpenCart sync"
+  flow_uk: "Фід постачальника (YML/XML, CSV, JSON) → потокове перетворення з правилами націнки → незалежна повторна валідація готового файлу → атомарна публікація на Rozetka і Prom.ua та синхронізація OpenCart"
+  roi_formula_en: "price updates per week × minutes of manual fixing and upload ÷ 60 × hourly rate − hosting = net weekly effect"
+  roi_formula_uk: "оновлень прайсу на тиждень × хвилин ручного виправлення й вивантаження ÷ 60 × вартість години − хостинг = чистий ефект за тиждень"
+  outcome_en: "25,000 offers become both price lists in about 1.5 s using about 36 MB; every published file passes an independent re-validation with 0 errors; a repeat OpenCart sync changes nothing (≈25 ms)."
+  outcome_uk: "25 000 позицій перетворюються на обидва прайси приблизно за 1,5 с і ≈36 МБ пам'яті; кожен опублікований файл проходить незалежну повторну валідацію без помилок; повторна синхронізація OpenCart нічого не змінює (≈25 мс)."
+  example:
+    status_en: "Price list: published"
+    status_uk: "Прайс: опубліковано"
+    event_en: "New supplier feed arrived; 259 offers fail Rozetka rules"
+    event_uk: "Прийшов новий фід постачальника; 259 позицій не проходять правила Rozetka"
+    action_en: "Valid offers published atomically, each rejected offer listed in report.json with the rule it broke"
+    action_uk: "Валідні позиції опубліковано атомарно, кожну відхилену внесено в report.json із зазначенням порушеного правила"
+  guarantees_en: ["Never publishes an unchecked file", "Atomic temp-file + rename: a failed run keeps the previous file", "Every rejected offer reported with its rule", "Tests run under the race detector"]
+  guarantees_uk: ["Неперевірений файл ніколи не публікується", "Атомарний temp-файл + rename: невдалий запуск лишає попередній файл", "Кожна відхилена позиція зі своїм правилом у звіті", "Тести під детектором гонок"]
+
+- slug: mcp-enterprise-bridge
+  id: mcp-enterprise-bridge
+  industry: any
+  process_type: ai-agent-access
+  vertical: ai-backoffice
+  scan_tags: [ai, mcp, database, crm, security]
+  systems: ["Model Context Protocol (MCP)", "PostgreSQL", "KeyCRM / SalesDrive", "Google Workspace", "Notion", "Go / Python"]
+  problem_en: "Giving an AI agent raw database credentials or a full-access CRM token risks leaked PII, overwritten records and uncontrolled API bursts."
+  problem_uk: "Віддати AI-агентові сирі облікові дані БД чи токен CRM з повним доступом — це ризик витоку персональних даних, перезапису записів і неконтрольованих сплесків викликів API."
+  flow_en: "AI agent tool call → RBAC and JSON Schema check → parameterized query or API call with credentials sealed on the server → masked result plus an audit-log row"
+  flow_uk: "Виклик інструмента AI-агентом → перевірка RBAC і JSON Schema → параметризований запит чи виклик API з обліковими даними лише на сервері → замаскований результат і рядок в аудит-журналі"
+  roi_formula_en: "data requests per month × minutes to pull the data by hand ÷ 60 × hourly rate − LLM tokens, hosting and support = net monthly effect"
+  roi_formula_uk: "запитів даних на місяць × хвилин на ручне отримання даних ÷ 60 × вартість години − токени LLM, хостинг і підтримка = чистий ефект за місяць"
+  outcome_en: "Any MCP-compatible agent can query live business data and run approved workflows while credentials stay on the server and every tool call is validated and logged."
+  outcome_uk: "Будь-який MCP-сумісний агент може запитувати живі бізнес-дані й виконувати погоджені сценарії, а облікові дані лишаються на сервері, і кожен виклик інструмента перевіряється та логується."
+  example:
+    status_en: "Agent request: allowed (read-only)"
+    status_uk: "Запит агента: дозволено (лише читання)"
+    event_en: "Analyst agent asks for last week's orders by status"
+    event_uk: "Агент-аналітик просить замовлення за минулий тиждень за статусами"
+    action_en: "Parameterized read on a replica, card numbers masked, one audit row written; a delete request would be refused"
+    action_uk: "Параметризоване читання з репліки, номери карток замасковано, записано один рядок аудиту; запит на видалення було б відхилено"
+  guarantees_en: ["Credentials live only inside the gateway", "Read-only and write tools separated by RBAC", "Parameterized tools with row and timeout caps", "Audit log of every call: actor, tool, arguments hash, latency, status"]
+  guarantees_uk: ["Облікові дані живуть лише всередині шлюзу", "Інструменти читання й запису розділені через RBAC", "Параметризовані інструменти з лімітами рядків і таймаутів", "Аудит-журнал кожного виклику: хто, інструмент, хеш аргументів, затримка, статус"]
+
+- slug: ai-support-copilot
+  id: ai-support-copilot
+  industry: support
+  process_type: operator-assistant
+  vertical: ai-backoffice
+  scan_tags: [ai, support, crm, knowledge-base, telegram]
+  systems: ["CRM / helpdesk webhooks", "PostgreSQL (pgvector + FTS)", "Redis Streams", "OpenAI / Claude API", "Go / Python"]
+  problem_en: "Operators spend a large share of the day searching internal docs, copying order details and rewriting the same explanations; a bot talking to customers directly is not acceptable."
+  problem_uk: "Оператори витрачають значну частину дня на пошук у внутрішніх документах, копіювання даних замовлень і переписування одних і тих самих пояснень; бот, що говорить із клієнтами напряму, неприйнятний."
+  flow_en: "Customer message webhook → parallel knowledge-base search and live CRM lookup → draft with source citations → the operator approves and sends"
+  flow_uk: "Вебхук повідомлення клієнта → паралельний пошук у базі знань і запит до CRM → чернетка з посиланнями на джерела → оператор погоджує й надсилає"
+  roi_formula_en: "tickets per month × minutes saved per ticket (search, copy-paste, rewrite) ÷ 60 × hourly rate − LLM and API cost − support = net monthly effect"
+  roi_formula_uk: "тікетів на місяць × хвилин, зекономлених на тікет (пошук, копіювання, переписування) ÷ 60 × вартість години − вартість LLM та API − підтримка = чистий ефект за місяць"
+  outcome_en: "Every outgoing message stays human-approved; each draft carries clickable source citations; when no policy matches, the copilot says so instead of guessing."
+  outcome_uk: "Кожне вихідне повідомлення погоджує людина; кожна чернетка має клікабельні посилання на джерела; коли відповідної політики немає, копілот так і каже, а не вгадує."
+  example:
+    status_en: "Draft ready"
+    status_uk: "Чернетка готова"
+    event_en: "Customer asks about warranty on an order placed last month"
+    event_uk: "Клієнт питає про гарантію на замовлення минулого місяця"
+    action_en: "Reply draft waiting above the reply box with the policy paragraph and order status cited; the operator edits and sends"
+    action_uk: "Чернетка відповіді чекає над полем відповіді з посиланням на пункт політики та статус замовлення; оператор редагує й надсилає"
+  guarantees_en: ["Human-in-the-loop by design", "Draft prepared on webhook arrival, not on click", "Inline source citations on every draft", "Spike alert to the shift lead when one complaint pattern repeats"]
+  guarantees_uk: ["Людина в контурі за задумом", "Чернетка готується в момент вебхука, а не після кліку", "Вбудовані посилання на джерела в кожній чернетці", "Сповіщення керівнику зміни, коли одна скарга повторюється"]
+
+- slug: listings-sniper-bot
+  id: listings-sniper-bot
+  industry: resale
+  process_type: monitoring-alerts
+  vertical: data-analytics
+  scan_tags: [monitoring, scraping, telegram, listings]
+  systems: ["Auto.ria", "Dom.ria", "OLX", "Telegram Bot API", "Redis Streams", "Go"]
+  problem_en: "The best listings on used-car and rental boards are gone in minutes, so a person searching by hand always loses the race."
+  problem_uk: "Найкращі оголошення на авто- та орендних майданчиках зникають за хвилини, тож людина, яка шукає вручну, завжди програє гонку."
+  flow_en: "Poll the boards every 2–4 s → drop resellers and duplicates → compute the price gap to the market → Telegram alert with photo, seller number and link"
+  flow_uk: "Опитування майданчиків кожні 2–4 с → відсів перекупників і дублів → розрахунок відхилення ціни від ринку → Telegram-сповіщення з фото, номером продавця й посиланням"
+  roi_formula_en: "hours of manual searching per day × working days × hourly rate − hosting = net monthly effect (deals won because of speed come on top)"
+  roi_formula_uk: "годин ручного пошуку на день × робочих днів × вартість години − хостинг = чистий ефект за місяць (угоди, виграні завдяки швидкості, — понад це)"
+  outcome_en: "A new good listing reaches the closed Telegram group within seconds; resellers and reposted duplicates are filtered out on the way."
+  outcome_uk: "Нове вигідне оголошення потрапляє в закриту Telegram-групу за лічені секунди; перекупники й повторно розміщені дублі відсіюються по дорозі."
+  example:
+    status_en: "Alert sent"
+    status_uk: "Сповіщення надіслано"
+    event_en: "New listing priced well below the model average"
+    event_uk: "Нове оголошення з ціною суттєво нижче середньої по моделі"
+    action_en: "Telegram message with photo, seller number, price gap and link; a reposted duplicate is dropped silently"
+    action_uk: "Повідомлення в Telegram із фото, номером продавця, відхиленням ціни та посиланням; повторно розміщений дубль мовчки відкидається"
+  guarantees_en: ["Duplicates caught by a hash of text and first photos", "Resellers filtered against a base of known numbers", "One source adapter per board", "Single Go binary, no browser needed"]
+  guarantees_uk: ["Дублі відсіюються за хешем тексту й перших фото", "Перекупники відсіюються за базою відомих номерів", "Один адаптер на кожен майданчик", "Один Go-бінарник, браузер не потрібен"]
+
+- slug: prozorro-tender-intelligence
+  id: prozorro-tender-intelligence
+  industry: public-procurement
+  process_type: monitoring-analytics
+  vertical: data-analytics
+  scan_tags: [monitoring, analytics, reports, scraping, telegram]
+  systems: ["Prozorro Open API", "PostgreSQL", "DuckDB", "Metabase", "Telegram / email digest", "Go"]
+  problem_en: "Suppliers watch dozens of tender categories by hand, and urgent tenders hide behind an unusual title or a wrong CPV code."
+  problem_uk: "Постачальники вручну стежать за десятками категорій тендерів, а термінові тендери ховаються за незвичною назвою чи хибним кодом CPV."
+  flow_en: "Prozorro open API → PostgreSQL → CPV and document-text matching with a qualification score → 08:00 digest in Telegram or email, plus Metabase dashboards"
+  flow_uk: "Відкрите API Prozorro → PostgreSQL → добір за CPV і текстом документації з оцінкою відповідності → дайджест о 08:00 у Telegram чи email та дашборди Metabase"
+  roi_formula_en: "hours per week of manual category watching × hourly rate − hosting and support = net weekly effect (tenders found that would have been missed come on top)"
+  roi_formula_uk: "годин на тиждень ручного моніторингу категорій × вартість години − хостинг і підтримка = чистий ефект за тиждень (знайдені тендери, які інакше були б пропущені, — понад це)"
+  outcome_en: "Replaces hours of manual category watching with one prioritized morning digest; tenders hidden behind an unusual title are found by the text of their documents."
+  outcome_uk: "Замінює години ручного моніторингу категорій одним пріоритезованим ранковим дайджестом; тендери з незвичною назвою знаходяться за текстом документації."
+  example:
+    status_en: "Digest sent 08:00"
+    status_uk: "Дайджест надіслано о 08:00"
+    event_en: "New tender with an unusual title; its attached PDF matches the supplier's profile"
+    event_uk: "Новий тендер з незвичною назвою; доданий PDF відповідає профілю постачальника"
+    action_en: "The tender appears near the top of the morning digest with its score and the winner discount history of that procuring entity"
+    action_uk: "Тендер потрапляє на верх ранкового дайджесту з оцінкою та історією знижок переможців цього замовника"
+  guarantees_en: ["Reads the open API directly: complete data, nothing to get blocked", "Matching by CPV and by document text (PDF, DOCX)", "Requirements tailored to one competitor flagged in time for a complaint", "Digest personalised per manager"]
+  guarantees_uk: ["Читає відкрите API напряму: повні дані, нічого блокувати", "Добір за CPV і за текстом документації (PDF, DOCX)", "Вимоги, підігнані під одного конкурента, позначаються вчасно для скарги", "Дайджест персоналізований під менеджера"]
