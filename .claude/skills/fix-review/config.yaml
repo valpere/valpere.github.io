@@ -34,7 +34,9 @@ reviewers:
       model: deepseek-v4.1-flash:cloud
       think: false
     round_3:
-      model: kimi-k2.7-code:cloud
+      # 2026-12-19: kimi-k2.7-code retires on Ollama Cloud 2027-01-07 (404 -> silent "clean"
+      # rounds). mimo-v2.6-flash measured by common_claude: valid JSON 3/3, Medium usage.
+      model: mimo-v2.6-flash:cloud
       think: false
 
   ollama_local:
