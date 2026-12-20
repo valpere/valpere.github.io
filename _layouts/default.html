@@ -25,6 +25,7 @@
   {% endfor %}<link rel="alternate" hreflang="x-default" {% static_href %}href="{{ page.x_default_url }}"{% endstatic_href %}>
   {% endif %}
   {% seo %}
+  {% include jsonld.html %}
   {% feed_meta %}
 
   {% if page.mathjax %}

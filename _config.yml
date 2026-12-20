@@ -26,6 +26,7 @@ parallel_localization: false
 exclude_from_localization:
   - assets
   - robots.txt
+  - llms.txt
 
 kramdown:
   syntax_highlighter: rouge
