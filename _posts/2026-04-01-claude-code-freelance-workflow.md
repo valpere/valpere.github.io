@@ -7,13 +7,13 @@ category: ai-practice
 tags: [claude-code, ai, workflow, freelance]
 lang: en
 description: "How I integrated Claude Code's subagent-driven development into real freelance projects — concrete workflow, lessons, and tradeoffs."
-excerpt: "Six months ago I started using Claude Code as a primary development tool on client work. Not as an autocomplete or a rubber duck, but as a structured part of a repeatable workflow. Here is what that actually looks like in practice."
+excerpt: "Six months ago I started using Claude Code as a primary development tool on client work. Not as an autocomplete or a rubber duck, but as a structured part of a repeatable workflow. Here is what that looks like in practice."
 image: /projects/assets/images/vibe_coding/ai+low-code_fusion-1-0768x0512.png
 ---
 
 ![AI and low-code fusion in freelance workflow](/projects/assets/images/vibe_coding/ai+low-code_fusion-1-0768x0512.png)
 
-Six months ago I started using Claude Code as a primary development tool on client work. Not as an autocomplete or a rubber duck, but as a structured part of a repeatable workflow. Here is what that actually looks like in practice — with the warts included.
+Six months ago I started using Claude Code as a primary development tool on client work. Not as an autocomplete or a rubber duck, but as a structured part of a repeatable workflow. Here is what that looks like in practice — with the warts included.
 
 ## The Workflow in Four Stages
 
@@ -45,6 +45,6 @@ The most painful non-code issue: my global `~/.gitignore_global` had an `_*` pat
 
 ## The Tradeoff
 
-Subagents need precise prompts. That is both the cost and the discipline. Writing a precise prompt forces you to actually think through the task before coding it, which is not a bad habit regardless of tooling. The context isolation means no agent accumulates state or makes cross-task assumptions. You give up the convenience of "the AI remembers what we discussed" and gain reproducibility.
+Subagents need precise prompts. That is both the cost and the discipline. Writing a precise prompt forces you to think through the task before coding it, which is not a bad habit regardless of tooling. The context isolation means no agent accumulates state or makes cross-task assumptions. You give up the convenience of "the AI remembers what we discussed" and gain reproducibility.
 
 If a task requires subtle judgment about cross-cutting concerns — security, data modeling, novel algorithms — I write that code myself. AI is a force multiplier on execution, not a replacement for design.

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Jekyll + Polyglot on GitHub Pages: What Actually Works in 2026"
+title: "Jekyll + Polyglot on GitHub Pages: What Works in 2026"
 date: 2026-02-15
 permalink: /blog/2026/02/15/jekyll-polyglot-github-pages/
 category: thoughts
@@ -99,7 +99,7 @@ The fix is explicit negation in the project's `.gitignore`:
 !_config.yml
 ```
 
-Alternatively, remove the `_*` pattern from your global gitignore if you do not actually need it. I kept the project-level negation because other machines might have the same global pattern.
+Alternatively, remove the `_*` pattern from your global gitignore if you do not need it. I kept the project-level negation because other machines might have the same global pattern.
 
 ## One More: Exclude Directories from Localization
 
@@ -116,4 +116,4 @@ exclude_from_localization:
 
 Polyglot will leave these paths alone when building non-default language versions.
 
-Once all these pieces are in place, the polyglot setup is genuinely clean: one source file per piece of content, `lang:` in the front matter, and the plugin handles the rest. Getting to that point just requires knowing where the traps are.
+Once all these pieces are in place, the polyglot setup is clean: one source file per piece of content, `lang:` in the front matter, and the plugin handles the rest. Getting to that point just requires knowing where the traps are.

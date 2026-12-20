@@ -56,7 +56,7 @@ delegate_kilo("review for long-term readability")
 
 **Gemini CLI**, **Codex**, **Cursor**, and **Kilo** get skills/rules — install once, then delegate in natural language.
 
-## The workflow that actually matters
+## The workflow that matters
 
 Parallel code review. Ask five different agents to review the same diff independently, each with a different focus:
 
@@ -68,7 +68,7 @@ Parallel code review. Ask five different agents to review the same diff independ
 /claude:review   — security and correctness
 ```
 
-Different models have genuinely different failure modes. One may miss an edge case another catches. One may overweight architecture where another spots a missing test. You read all five and make the call. The agents provide the raw material; judgment stays with you.
+Different models have different failure modes. One may miss an edge case another catches. One may overweight architecture where another spots a missing test. You read all five and make the call. The agents provide the raw material; judgment stays with you.
 
 OpenCode participates in the full 6×6 mesh but is excluded from parallel workflow patterns — its TUI stdout isn't capturable programmatically.
 

@@ -98,7 +98,7 @@ Here are three simple techniques to upgrade your engineering foundation without 
 
 * **The "ELI5" Method (Explain Like I'm 5):** If the AI spits out a piece of code containing an unfamiliar concept (like a specific middleware, database replication, or complex asynchronous patterns), don't just copy-paste it blindly. Tell the model: *"Explain the concept of [topic] to me like I'm 10 years old and obsessed with Lego. Use simple analogies."* Your brain will snap into the logic in 30 seconds.
 * **Reverse Engineering:** Instead of saying "write code for X," ask the AI to analyze an existing solution. Use this prompt: *"Here is a working piece of code. Break it down into logical layers and explain why these specific architectural choices were made over alternative options."* This trains you to see systems, not just characters on a screen.
-* **Interactive Quiz Mode:** Once you finish building a feature, challenge the model: *"Ask me 3 tricky questions about the code we just wrote to test if I truly understand how it functions under the hood. Don't reveal the answers upfront—let's go one by one."*
+* **Interactive Quiz Mode:** Once you finish building a feature, challenge the model: *"Ask me 3 tricky questions about the code we just wrote to test if I understand how it functions under the hood. Don't reveal the answers upfront—let's go one by one."*
 
 This turns learning into a highly engaging game. You acquire knowledge at the exact moment you need it to solve a concrete problem. No rote memorization—just pure, contextual mastery.
 

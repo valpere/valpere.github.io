@@ -388,7 +388,7 @@
   title_en: "Performance Profiling & Bottleneck Elimination"
   title_uk: "Профілювання продуктивності та усунення вузьких місць"
   body_en: "Application slow and you don't know why? I profile your system end-to-end: database queries, API response times, memory leaks, concurrency issues, and infrastructure bottlenecks. Concrete fixes with measurable before/after metrics. Go, Java, Perl, and PostgreSQL/MySQL optimization. Stop guessing — find and fix what's actually slow."
-  body_uk: "Застосунок повільний, а причина невідома? Профілюю систему наскрізно: запити до БД, час відповіді API, витоки пам'яті, проблеми конкурентності й інфраструктурні вузькі місця. Конкретні виправлення з вимірюваними метриками до/після. Оптимізація Go, Java, Perl і PostgreSQL/MySQL. Досить вгадувати — знаходжу й чиню те, що справді повільне."
+  body_uk: "Застосунок повільний, а причина невідома? Профілюю систему наскрізно: запити до БД, час відповіді API, витоки пам'яті, проблеми конкурентності й інфраструктурні вузькі місця. Конкретні виправлення з вимірюваними метриками до/після. Оптимізація Go, Java, Perl і PostgreSQL/MySQL. Досить вгадувати — знаходжу й чиню те, що повільне."
   tech: ["Profiling", "Go", "Java", "PostgreSQL"]
 
 - slug: "devops-recovery"
@@ -694,6 +694,6 @@
   category_uk: "Рефакторинг та відновлення"
   title_en: "Microservices Communication Redesign"
   title_uk: "Редизайн комунікації між мікросервісами"
-  body_en: "Services talking via spaghetti HTTP calls and shared databases? I redesign inter-service communication with proper patterns: event-driven architecture, message queues, API gateways, and circuit breakers. Reduce coupling, improve fault tolerance, and enable independent scaling. From distributed monolith to truly decoupled microservices."
-  body_uk: "Сервіси спілкуються спагеті-HTTP-викликами й спільними базами? Перепроєктовую міжсервісну комунікацію правильними патернами: event-driven архітектура, черги повідомлень, API-шлюзи й circuit breakers. Зменшую зв'язність, підвищую відмовостійкість і вмикаю незалежне масштабування. Від розподіленого моноліту до справді розв'язаних мікросервісів."
+  body_en: "Services talking via spaghetti HTTP calls and shared databases? I redesign inter-service communication with proper patterns: event-driven architecture, message queues, API gateways, and circuit breakers. Reduce coupling, improve fault tolerance, and enable independent scaling. From distributed monolith to decoupled microservices."
+  body_uk: "Сервіси спілкуються спагеті-HTTP-викликами й спільними базами? Перепроєктовую міжсервісну комунікацію правильними патернами: event-driven архітектура, черги повідомлень, API-шлюзи й circuit breakers. Зменшую зв'язність, підвищую відмовостійкість і вмикаю незалежне масштабування. Від розподіленого моноліту до розв'язаних мікросервісів."
   tech: ["Event-Driven", "Message Queues", "API Gateway"]

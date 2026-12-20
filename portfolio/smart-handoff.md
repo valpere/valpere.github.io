@@ -43,7 +43,7 @@ Knowing *when* to escalate is harder than answering a FAQ. If the threshold is t
 | Deterministic tripwires alongside confidence scores | LLM self-reported confidence is poorly calibrated on its own. Combining retrieval similarity scores, turn-loop counters and hard intent rules makes escalation predictable and auditable. |
 | Instant bot mute on handoff (`human_assigned` lock) | Prevents the classic embarrassment where a human operator replies and the bot fires an automated message two seconds later. |
 | 4-line structured brief instead of raw chat walls | An operator joining a live chat needs the order link, what was already tried and the exact blocker in 5 seconds — not 40 lines of bot greetings. |
-| Working-hours & fallback handling | If escalation happens at 02:00 AM outside shift hours, the system sets honest expectations, collects the exact artifacts needed (e.g. photo of the damaged item) and pins the ready ticket to the morning queue. |
+| Working-hours & fallback handling | If escalation happens at 02:00 AM outside shift hours, the system sets realistic expectations, collects the exact artifacts needed (e.g. photo of the damaged item) and pins the ready ticket to the morning queue. |
 
 ---
 

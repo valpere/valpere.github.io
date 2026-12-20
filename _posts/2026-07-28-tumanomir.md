@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Tumanomir: What Actually Got Built After \"Source of the Unknown\""
+title: "Tumanomir: What Got Built After \"Source of the Unknown\""
 date: 2026-07-28
 permalink: /blog/2026/07/28/tumanomir/
 category: deep-dive
@@ -20,11 +20,11 @@ image: /assets/images/posts/tumanomir/1-en.png
 
 ## Prologue: a promise that had to be kept
 
-The article ["Source of the Unknown"](/blog/2026/07/04/source-of-the-unknown/) defined three metrics for digitizing the fog of specifications consumed by AI agents — $K_{drift}$ (untraceability), $D_{const}$ (constraint density), $D_{pair}$/$H_{spec}$ (generation spread) — and closed with an honest deferral:
+The article ["Source of the Unknown"](/blog/2026/07/04/source-of-the-unknown/) defined three metrics for digitizing the fog of specifications consumed by AI agents — $K_{drift}$ (untraceability), $D_{const}$ (constraint density), $D_{pair}$/$H_{spec}$ (generation spread) — and closed with an explicit deferral:
 
 > "Implementation details are the subject of a separate, purely engineering piece."
 
-This is that piece. Over 25 days (July 3–27, 2026) the methodology turned into **Tumanomir** — a Go CLI, `v0.1.0-dev`, with no dependency besides `gopkg.in/yaml.v3` (for config parsing). 66 commits, 64 merged PRs (range #1–#114, not every number in between), zero reverts. Five commands work end-to-end. The tool **deterministically** gates its own specification in CI (`make dogfood` = `tumanomir check docs/requirements.md`) — the stochastic layer (`measure`/`gate` against Ollama) doesn't run in CI; that's a manual demonstration below. We're not claiming a release — no tags exist, the version is honestly marked `-dev` — but "stabilized" here means something concrete and checkable: feature-complete, green CI, not a single reverted PR the whole time.
+This is that piece. Over 25 days (July 3–27, 2026) the methodology turned into **Tumanomir** — a Go CLI, `v0.1.0-dev`, with no dependency besides `gopkg.in/yaml.v3` (for config parsing). 66 commits, 64 merged PRs (range #1–#114, not every number in between), zero reverts. Five commands work end-to-end. The tool **deterministically** gates its own specification in CI (`make dogfood` = `tumanomir check docs/requirements.md`) — the stochastic layer (`measure`/`gate` against Ollama) doesn't run in CI; that's a manual demonstration below. We're not claiming a release — no tags exist, the version is marked `-dev` — but "stabilized" here means something concrete and checkable: feature-complete, green CI, not a single reverted PR the whole time.
 
 This article is not a continuation of the Acts-style drama. The first article's reviewers were right: reflective prose carries a manifesto's voice, but an engineering report earns a calmer structure. So from here on: sections, not Acts.
 
@@ -206,7 +206,7 @@ REQ-CHK-06 fixes this explicitly in code, not just in documentation:
 
 > $D_{const}$ is a lexical proxy, not a ground-truth measure of specification precision — it must never produce `VerdictBlock` (exit code 1) regardless of its value... This is advisory-only by design, not an oversight.
 
-This is the same honesty as the first article ("the metric doesn't punish prose in general, only prose that isn't tied to a constraint") — only now it's fixed as a tested invariant, not a caveat that can be forgotten under deadline pressure.
+This is the same approach as the first article ("the metric doesn't punish prose in general, only prose that isn't tied to a constraint") — only now it's fixed as a tested invariant, not a caveat that can be forgotten under deadline pressure.
 
 ---
 
