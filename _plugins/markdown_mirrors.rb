@@ -87,6 +87,7 @@ module Jekyll
       %w[en uk].each do |l|
         n += 1 if write_audit(site, base, site_url, l)
         n += 1 if write_scan(site, base, site_url, l)
+        n += write_verticals(site, base, site_url, l)
       end
       n
     end
@@ -119,6 +120,33 @@ module Jekyll
       title = l == "uk" ? "Експрес-скан автоматизації" : "Automation Scan"
       emit(base, "scan.md", site_url, l, "/scan/", title, u["lede_#{l}"], lines.join("\n"))
       true
+    end
+
+    # /for/<id>.md: the vertical's copy plus its cases (pain, flow, outcome) from _data/cases.yml.
+    def self.write_verticals(site, base, site_url, l)
+      verticals = site.data["verticals"] || []
+      cases = site.data["cases"] || []
+      portfolio = (site.data["portfolio"] || []).to_h { |p| [p["slug"], p] }
+      verticals.each do |v|
+        lines = [v["lede_#{l}"], "", "## #{l == "uk" ? "Що автоматизуємо" : "What gets automated"}", ""]
+        v["automates_#{l}"].each { |x| lines << "- #{x}" }
+        lines << ""
+        lines << "## #{l == "uk" ? "Кейси" : "Cases"}"
+        lines << ""
+        cases.select { |c| c["vertical"] == v["id"] }.each do |c|
+          item = portfolio[c["slug"]]
+          title = (l == "uk" ? (item["client_uk"] || item["client"]) : item["client"]).to_s.split(" — ", 2).last
+          prefix = l == "uk" ? "/uk" : ""
+          lines << "### [#{title}](#{site_url}#{prefix}#{item["permalink"]})"
+          lines << ""
+          lines << "- **#{l == "uk" ? "Бізнес-біль" : "Business pain"}:** #{c["problem_#{l}"]}"
+          lines << "- **#{l == "uk" ? "Потік" : "Flow"}:** #{c["flow_#{l}"]}"
+          lines << "- **#{l == "uk" ? "Результат" : "Outcome"}:** #{c["outcome_#{l}"]}"
+          lines << ""
+        end
+        emit(base, "for/#{v["id"]}.md", site_url, l, "/for/#{v["id"]}/", v["h1_#{l}"], v["lede_#{l}"], lines.join("\n"))
+      end
+      verticals.size
     end
 
     def self.write_audit(site, base, site_url, l)

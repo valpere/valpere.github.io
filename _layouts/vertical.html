@@ -1,0 +1,55 @@
+---
+layout: default
+---
+{% assign uk = false %}{% if site.active_lang == 'uk' %}{% assign uk = true %}{% endif %}
+{% assign v = site.data.verticals | where: "id", page.vertical | first %}
+<section class="t-wrap t-page-head">
+  <nav class="t-crumbs" aria-label="Breadcrumb">
+    <a href="{{ '/' | relative_url }}">{% if uk %}Головна{% else %}Home{% endif %}</a><span aria-hidden="true">›</span>
+    <span aria-current="page">{% if uk %}{{ v.eyebrow_uk }}{% else %}{{ v.eyebrow_en }}{% endif %}</span>
+  </nav>
+  <h1 class="t-slab">{% if uk %}{{ v.h1_uk }}{% else %}{{ v.h1_en }}{% endif %}</h1>
+  <p class="t-lede">{% if uk %}{{ v.lede_uk }}{% else %}{{ v.lede_en }}{% endif %}</p>
+  <div class="t-cta">
+    <a class="t-pill t-pill--solid t-pill--big" href="{{ '/scan/' | relative_url }}">{% if uk %}Експрес-скан процесу{% else %}Express process scan{% endif %} →</a>
+    <a class="t-pill t-pill--ghost t-pill--big" href="{{ '/audit/' | relative_url }}">{% if uk %}Замовити аудит + PoC{% else %}Order the audit + PoC{% endif %}</a>
+  </div>
+  <p class="t-micro">{% if uk %}{{ site.data.scan.ui.micro_uk }}{% else %}{{ site.data.scan.ui.micro_en }}{% endif %}</p>
+</section>
+
+<section class="t-wrap t-block" aria-labelledby="auto-heading">
+  <h2 class="t-slab t-sec" id="auto-heading">{% if uk %}Що автоматизуємо{% else %}What gets automated{% endif %}</h2>
+  <ul class="t-tags t-vert-list">{% if uk %}{% for x in v.automates_uk %}<li>{{ x }}</li>{% endfor %}{% else %}{% for x in v.automates_en %}<li>{{ x }}</li>{% endfor %}{% endif %}</ul>
+</section>
+
+<section class="t-wrap t-block" aria-labelledby="cases-heading">
+  <h2 class="t-slab t-sec" id="cases-heading">{% if uk %}Кейси{% else %}Cases{% endif %}</h2>
+  <div class="t-vert-cases">
+    {% for c in site.data.cases %}{% if c.vertical == v.id %}
+    {% assign pf = site.data.portfolio | where: "slug", c.slug | first %}
+    <article class="t-case-cell">
+      <h3 class="t-vert-title"><a href="{{ pf.permalink | relative_url }}">{% if uk %}{{ pf.client_uk | default: pf.client | split: ' — ' | last }}{% else %}{{ pf.client | split: ' — ' | last }}{% endif %}</a></h3>
+      <h4 class="t-case-h">{% if uk %}Бізнес-біль{% else %}Business pain{% endif %}</h4>
+      <p>{% if uk %}{{ c.problem_uk }}{% else %}{{ c.problem_en }}{% endif %}</p>
+      <h4 class="t-case-h">{% if uk %}Потік{% else %}Flow{% endif %}</h4>
+      {% if uk %}{% assign flow = c.flow_uk %}{% else %}{% assign flow = c.flow_en %}{% endif %}
+      <ol class="t-flow">{% assign steps = flow | split: ' → ' %}{% for s in steps %}<li>{{ s }}</li>{% endfor %}</ol>
+      <h4 class="t-case-h">{% if uk %}Результат{% else %}Outcome{% endif %}</h4>
+      <p>{% if uk %}{{ c.outcome_uk }}{% else %}{{ c.outcome_en }}{% endif %}</p>
+      <a class="t-more" href="{{ pf.permalink | relative_url }}">{% if uk %}Читати кейс{% else %}Read the case{% endif %} →</a>
+    </article>
+    {% endif %}{% endfor %}
+  </div>
+</section>
+
+{% if v.related.size > 0 or v.related_projects.size > 0 %}
+<section class="t-wrap t-block t-end" aria-labelledby="more-heading">
+  <h2 class="t-slab t-sec" id="more-heading">{% if uk %}Пов'язані роботи{% else %}Related work{% endif %}</h2>
+  <ul class="t-vert-links">
+    {% for slug in v.related %}{% assign pf = site.data.portfolio | where: "slug", slug | first %}{% if pf %}<li><a href="{{ pf.permalink | relative_url }}">{% if uk %}{{ pf.client_uk | default: pf.client | split: ' — ' | last }}{% else %}{{ pf.client | split: ' — ' | last }}{% endif %}</a></li>{% endif %}{% endfor %}
+    {% for slug in v.related_projects %}{% assign pj = site.data.projects | where: "slug", slug | first %}{% if pj %}<li><a href="{{ pj.permalink | relative_url }}">{% if uk %}{{ pj.title_uk | default: pj.title }}{% else %}{{ pj.title }}{% endif %}</a></li>{% endif %}{% endfor %}
+  </ul>
+</section>
+{% else %}
+<div class="t-end"></div>
+{% endif %}
