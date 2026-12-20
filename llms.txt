@@ -1,0 +1,30 @@
+---
+permalink: /llms.txt
+sitemap: false
+---
+# Valentyn Solomko
+
+> AI integration consultant and solutions architect (Go, TypeScript, Python). Business process automation, CRM integrations, Telegram bots, MCP gateways for AI agents, data collection and analytics. Solo engineer, based in Ukraine, works with clients in Ukrainian and English.
+> Консультант з AI-інтеграцій та архітектор рішень (Go, TypeScript, Python). Автоматизація бізнес-процесів, CRM-інтеграції, Telegram-боти, MCP-шлюзи для AI-агентів, збір і аналітика даних. Працюю самостійно, українською та англійською.
+
+Languages: English (default), Ukrainian (`/uk/`). Portfolio pages have clean Markdown mirrors: `/portfolio/<slug>.md` and `/uk/portfolio/<slug>.md` (YAML front matter: title, description, url, language).
+
+## Site
+
+- [Home]({{ site.url }}/): positioning, services, selected work
+- [Головна]({{ site.url }}/uk/): позиціонування, послуги, обрані роботи
+- [Portfolio]({{ site.url }}/portfolio/): {{ site.data.portfolio.size }} cases
+- [Портфоліо]({{ site.url }}/uk/portfolio/): {{ site.data.portfolio.size }} кейсів
+- [Projects]({{ site.url }}/projects/) · [Проєкти]({{ site.url }}/uk/projects/)
+- [About]({{ site.url }}/about/) · [Про мене]({{ site.url }}/uk/about/)
+
+## Portfolio (all cases)
+{% for item in site.data.portfolio %}
+- [{{ item.client | split: ' — ' | first }}]({{ site.url }}{{ item.permalink }}) ([uk]({{ site.url }}/uk{{ item.permalink }})): {{ item.summary_en | strip_newlines | truncate: 200 }}{% endfor %}
+
+## Contact
+
+- GitHub: {{ site.data.social.github.url }}
+- LinkedIn: {{ site.data.social.linkedin.url }}
+- Freelancehunt: {{ site.data.social.freelancehunt.url }}
+- Telegram: {{ site.data.social.telegram.url }}

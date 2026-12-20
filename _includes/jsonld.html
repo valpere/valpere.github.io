@@ -1,0 +1,36 @@
+{%- comment -%}Site-level JSON-LD graph (Person + WebSite) on the home page; jekyll-seo-tag adds the per-page WebPage block.{%- endcomment -%}
+{%- assign uk = false -%}{%- if site.active_lang == 'uk' -%}{%- assign uk = true -%}{%- endif -%}
+{%- assign base = site.url | append: site.baseurl -%}
+{%- assign lang_prefix = '' -%}{%- if uk -%}{%- assign lang_prefix = '/uk' -%}{%- endif -%}
+{%- if page.layout == 'home' -%}
+{%- capture person_desc -%}{%- if uk -%}Консультант з AI-інтеграцій та архітектор рішень: автоматизація бізнес-процесів, CRM-інтеграції, AI-агенти та MCP-шлюзи.{%- else -%}AI integration consultant and solutions architect: business process automation, CRM integrations, AI agents and MCP gateways.{%- endif -%}{%- endcapture -%}
+{%- capture site_desc -%}{%- if uk -%}{{ page.description_uk | default: page.description }}{%- else -%}{{ page.description }}{%- endif -%}{%- endcapture -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ base }}/#person",
+      "name": "{% if uk %}Валентин Соломко{% else %}Valentyn Solomko{% endif %}",
+      "alternateName": ["Valentyn Solomko", "valpere"],
+      "url": "{{ base }}{{ lang_prefix }}/",
+      "jobTitle": "{% if uk %}Консультант з AI-інтеграцій{% else %}AI integration consultant{% endif %}",
+      "description": {{ person_desc | jsonify }},
+      "knowsAbout": ["Go", "TypeScript", "Python", "Model Context Protocol (MCP)", "AI agents", "CRM integrations", "Telegram bots", "Business process automation", "Data collection and analytics"],
+      "knowsLanguage": ["uk", "en"],
+      "sameAs": [{{ site.data.social.github.url | jsonify }}, {{ site.data.social.linkedin.url | jsonify }}, {{ site.data.social.freelancehunt.url | jsonify }}, {{ site.data.social.telegram.url | jsonify }}]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ base }}/#website",
+      "url": "{{ base }}{{ lang_prefix }}/",
+      "name": "Valentyn Solomko",
+      "description": {{ site_desc | jsonify }},
+      "inLanguage": "{{ site.active_lang | default: 'en' }}",
+      "publisher": { "@id": "{{ base }}/#person" }
+    }
+  ]
+}
+</script>
+{%- endif -%}
