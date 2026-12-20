@@ -88,6 +88,7 @@ module Jekyll
         n += 1 if write_audit(site, base, site_url, l)
         n += 1 if write_scan(site, base, site_url, l)
         n += write_verticals(site, base, site_url, l)
+        n += 1 if write_home(site, base, site_url, l)
       end
       n
     end
@@ -119,6 +120,40 @@ module Jekyll
       lines << "#{l == "uk" ? "Архітектура" : "Architecture"}: #{u["arch_code_#{l}"]} / #{u["arch_ai_#{l}"]} / #{u["arch_hybrid_#{l}"]}."
       title = l == "uk" ? "Експрес-скан автоматизації" : "Automation Scan"
       emit(base, "scan.md", site_url, l, "/scan/", title, u["lede_#{l}"], lines.join("\n"))
+      true
+    end
+
+    # /index.md and /uk/index.md: positioning, "first on myself" systems, how we work, FAQ.
+    def self.write_home(site, base, site_url, l)
+      h = site.data["home"]
+      return false unless h
+
+      prefix = l == "uk" ? "/uk" : ""
+      h1 = "#{h["h1a_#{l}"]} #{h["h1b_#{l}"]}".gsub("&#8209;", "-")
+      lines = [h["lede_#{l}"], ""]
+      lines << "- #{l == "uk" ? "Експрес-скан процесу" : "Express process scan"}: #{site_url}#{prefix}/scan/"
+      lines << "- #{l == "uk" ? "Замовити аудит + PoC" : "Order the audit + PoC"}: #{site_url}#{prefix}/audit/"
+      lines << ""
+      lines << "## #{h["dogfood_h_#{l}"]}"
+      lines << ""
+      lines << h["dogfood_lede_#{l}"]
+      lines << ""
+      h["dogfood"].each do |d|
+        name = d["url"].to_s.empty? ? d["title_#{l}"] : "[#{d["title_#{l}"]}](#{site_url}#{prefix}#{d["url"]})"
+        lines << "- **#{name}:** #{d["body_#{l}"]}"
+      end
+      lines << ""
+      lines << "## #{h["how_h_#{l}"]}"
+      lines << ""
+      h["how"].each_with_index { |x, i| lines << "#{i + 1}. **#{x["title_#{l}"]}.** #{x["body_#{l}"]}" }
+      lines << ""
+      lines << "## FAQ"
+      lines << ""
+      (site.data.dig("faq", "home") || []).each do |f|
+        lines << "**#{f["q_#{l}"]}** #{f["a_#{l}"]}"
+        lines << ""
+      end
+      emit(base, "index.md", site_url, l, "/", h1, h["lede_#{l}"], lines.join("\n"))
       true
     end
 

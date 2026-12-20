@@ -11,8 +11,8 @@ Languages: English (default), Ukrainian (`/uk/`). Portfolio pages have clean Mar
 
 ## Site
 
-- [Home]({{ site.url }}/): positioning, services, selected work
-- [Головна]({{ site.url }}/uk/): позиціонування, послуги, обрані роботи
+- [Home]({{ site.url }}/) ([md]({{ site.url }}/index.md)): positioning, systems I run myself, how we work, FAQ
+- [Головна]({{ site.url }}/uk/) ([md]({{ site.url }}/uk/index.md)): позиціонування, власні системи, як працюємо, FAQ
 - [Technical Automation Audit + PoC]({{ site.url }}/audit/) ([uk]({{ site.url }}/uk/audit/), [md]({{ site.url }}/audit.md)): audit of one process in {{ site.data.offer.audit.days_en }}, {{ site.data.offer.audit.currency }}{{ site.data.offer.audit.price_from }}–{{ site.data.offer.audit.price_to }}, ends in a working mini-PoC
 - [Automation Scan]({{ site.url }}/scan/) ([uk]({{ site.url }}/uk/scan/), [md]({{ site.url }}/scan.md)): seven questions, instant in-browser estimate of hours freed, architecture type and matching cases
 {% for v in site.data.verticals %}- [{{ v.h1_en }}]({{ site.url }}/for/{{ v.id }}/) ([uk]({{ site.url }}/uk/for/{{ v.id }}/), [md]({{ site.url }}/for/{{ v.id }}.md)): {{ v.eyebrow_en }}, with proven cases

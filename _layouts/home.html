@@ -9,9 +9,10 @@ layout: default
     <h1 class="t-slab{% if uk %} t-nobreak{% endif %}" id="hero-heading">{% if uk %}{{ hm.h1a_uk }}<br><span class="t-accent">{{ hm.h1b_uk }}</span>{% else %}{{ hm.h1a_en }}<br><span class="t-accent">{{ hm.h1b_en }}</span>{% endif %}</h1>
     <p class="t-lede">{% if uk %}{{ hm.lede_uk }}{% else %}{{ hm.lede_en }}{% endif %}</p>
     <div class="t-cta">
-      <a class="t-pill t-pill--solid t-pill--big" href="{{ '/portfolio/' | relative_url }}">{% if uk %}Дивитись портфоліо{% else %}See the portfolio{% endif %} →</a>
-      <a class="t-pill t-pill--ghost t-pill--big" href="{{ '/about/' | relative_url }}">{% if uk %}Про мене{% else %}About me{% endif %}</a>
+      <a class="t-pill t-pill--solid t-pill--big" href="{{ '/scan/' | relative_url }}">{% if uk %}Експрес-скан процесу{% else %}Express process scan{% endif %} →</a>
+      <a class="t-pill t-pill--ghost t-pill--big" href="{{ '/audit/' | relative_url }}">{% if uk %}Замовити аудит + PoC{% else %}Order the audit + PoC{% endif %}</a>
     </div>
+    <p class="t-micro">{% if uk %}{{ site.data.scan.ui.micro_uk }}{% else %}{{ site.data.scan.ui.micro_en }}{% endif %}</p>
   </div>
   {% assign fp = site.data.projects | where: "featured", true | first %}
   {% if fp %}
@@ -36,6 +37,26 @@ layout: default
   </div>
 </section>
 
+<section class="t-wrap t-block" aria-labelledby="dogfood-heading">
+  <h2 class="t-slab t-sec" id="dogfood-heading">{% if uk %}{{ hm.dogfood_h_uk }}{% else %}{{ hm.dogfood_h_en }}{% endif %}</h2>
+  <p class="t-lede t-lede--tight">{% if uk %}{{ hm.dogfood_lede_uk }}{% else %}{{ hm.dogfood_lede_en }}{% endif %}</p>
+  <div class="t-grid t-dogfood">
+    {% for d in hm.dogfood %}
+    <div class="t-card">
+      <h3>{% if d.url != "" %}<a href="{{ d.url | relative_url }}">{% if uk %}{{ d.title_uk }}{% else %}{{ d.title_en }}{% endif %}</a>{% else %}{% if uk %}{{ d.title_uk }}{% else %}{{ d.title_en }}{% endif %}{% endif %}</h3>
+      <p class="t-sum">{% if uk %}{{ d.body_uk }}{% else %}{{ d.body_en }}{% endif %}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="t-wrap t-block" aria-labelledby="how-heading">
+  <h2 class="t-slab t-sec" id="how-heading">{% if uk %}{{ hm.how_h_uk }}{% else %}{{ hm.how_h_en }}{% endif %}</h2>
+  <ol class="t-steps t-steps--three">
+    {% for h in hm.how %}<li><strong>{% if uk %}{{ h.title_uk }}{% else %}{{ h.title_en }}{% endif %}</strong> {% if uk %}{{ h.body_uk }}{% else %}{{ h.body_en }}{% endif %}</li>{% endfor %}
+  </ol>
+</section>
+
 <section class="t-wrap t-block">
   <div class="t-sec-head"><h2 class="t-slab t-sec">{% if uk %}Обрані роботи{% else %}Selected work{% endif %}</h2><a class="t-more" href="{{ '/portfolio/' | relative_url }}">{% if uk %}Усі{% else %}All{% endif %} →</a></div>
   <div class="t-grid">
@@ -48,6 +69,11 @@ layout: default
   <div class="t-rows">
     {% for project in site.data.projects limit: 5 %}{% include town-row.html project=project %}{% endfor %}
   </div>
+</section>
+
+<section class="t-wrap t-block" aria-labelledby="faq-heading">
+  <h2 class="t-slab t-sec" id="faq-heading">{% if uk %}{{ hm.faq_h_uk }}{% else %}{{ hm.faq_h_en }}{% endif %}</h2>
+  {% include faq-block.html key="home" %}
 </section>
 
 {% if site.posts.size > 0 %}
