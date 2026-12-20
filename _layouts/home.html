@@ -53,7 +53,7 @@ layout: default
 <section class="t-wrap t-block" aria-labelledby="how-heading">
   <h2 class="t-slab t-sec" id="how-heading">{% if uk %}{{ hm.how_h_uk }}{% else %}{{ hm.how_h_en }}{% endif %}</h2>
   <ol class="t-steps t-steps--three">
-    {% for h in hm.how %}<li><strong>{% if uk %}{{ h.title_uk }}{% else %}{{ h.title_en }}{% endif %}</strong>{% if uk %}{{ h.body_uk }}{% else %}{{ h.body_en }}{% endif %}</li>{% endfor %}
+    {% for h in hm.how %}<li><strong>{% if uk %}{{ h.title_uk }}{% else %}{{ h.title_en }}{% endif %}</strong> {% if uk %}{{ h.body_uk }}{% else %}{{ h.body_en }}{% endif %}</li>{% endfor %}
   </ol>
 </section>
 
