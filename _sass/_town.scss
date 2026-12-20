@@ -90,7 +90,7 @@ body.town {
 h1.t-slab { font-size: clamp(44px, 7.4vw, 104px); line-height: 1.02; font-weight: 150; }
 .t-accent { color: var(--t-accent); }
 /* the non-breaking hyphen keeps "Бекенд-розробник" on one line, so UK needs a smaller cap */
-.t-hero h1.t-slab.t-nobreak { font-size: clamp(36px, 5.4vw, 76px); }
+.t-hero h1.t-slab { font-size: clamp(36px, 5.4vw, 76px); } /* long positioning headline in both languages */
 .t-lede { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: var(--t-ink-2); max-width: 58ch; margin-top: 28px; }
 .t-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 36px; }
 .t-panel { background: var(--t-panel); border: 1px solid var(--t-line); border-radius: var(--t-r-m); padding: 28px; }
@@ -112,7 +112,7 @@ h1.t-slab { font-size: clamp(44px, 7.4vw, 104px); line-height: 1.02; font-weight
 .t-block { padding-block: clamp(48px, 7vw, 96px) 0; }
 .t-end { padding-bottom: clamp(56px, 8vw, 112px); }
 .t-sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px; gap: 16px; }
-.t-more { color: var(--t-ink-2); font-weight: 450; &:hover { color: var(--t-accent); } }
+.t-more { color: var(--t-ink-2); font-weight: 450; white-space: nowrap; &:hover { color: var(--t-accent); } }
 .t-page-head { padding-block: clamp(48px, 7vw, 96px) 0; }
 .t-page-head h1.t-slab { font-size: clamp(40px, 6vw, 84px); }
 .t-page-head .t-lede { margin-top: 20px; }
@@ -279,6 +279,11 @@ h1.t-slab { font-size: clamp(44px, 7.4vw, 104px); line-height: 1.02; font-weight
 .t-steps--three { grid-template-columns: repeat(3, 1fr); }
 .t-steps li strong { display: block; color: var(--t-ink); font: 400 19px/1.3 var(--t-slab); margin-bottom: 6px; }
 @media (max-width: 1023px) { .t-dogfood, .t-steps--three { grid-template-columns: 1fr; } }
+
+/* home funnel: case cards, repeated CTA band */
+.t-home-cases .t-sum { -webkit-line-clamp: 4; }
+.t-home-outcome { color: var(--t-ink); font-size: 14px; line-height: 1.55; border-top: 1px solid var(--t-line); padding-top: 10px; margin-top: 4px; }
+.t-final .t-cta { margin-top: 6px; }
 
 /* footer */
 .t-foot { background: var(--t-panel); border-top: 1px solid var(--t-line); padding-block: 48px; color: var(--t-ink); font: 400 15px/1.55 var(--t-sans); }
