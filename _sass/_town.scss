@@ -262,6 +262,17 @@ h1.t-slab { font-size: clamp(44px, 7.4vw, 104px); line-height: 1.02; font-weight
 .t-scan-brief { width: 100%; font: 400 13px/1.5 'JetBrains Mono', Consolas, monospace; background: var(--t-bg); color: var(--t-ink); border: 1px solid var(--t-line); border-radius: var(--t-r-s); padding: 12px; resize: vertical; }
 .t-scan-result > .t-pill { justify-self: start; }
 
+/* vertical pages (layout: vertical) */
+.t-vert-list { margin-top: 20px; gap: 10px; }
+.t-vert-list li { font-size: 15px; padding: 7px 16px; }
+.t-vert-cases { display: grid; gap: 16px; margin-top: 24px; max-width: 920px; }
+.t-vert-title { font: 400 24px/1.2 var(--t-slab); margin-bottom: 14px; }
+.t-vert-title a:hover { color: var(--t-accent); }
+.t-vert-cases .t-case-h { margin-top: 14px; }
+.t-vert-cases .t-more { display: inline-block; margin-top: 14px; }
+.t-vert-links { list-style: none; display: grid; gap: 8px; margin-top: 16px; }
+.t-vert-links a { color: var(--t-accent); text-decoration: underline; text-underline-offset: 3px; }
+
 /* footer */
 .t-foot { background: var(--t-panel); border-top: 1px solid var(--t-line); padding-block: 48px; color: var(--t-ink); font: 400 15px/1.55 var(--t-sans); }
 .t-foot-grid { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 32px; align-items: start; }

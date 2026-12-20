@@ -1,0 +1,36 @@
+# Vertical pages /for/<id>/ (layout: vertical). Only directions that already have real cases in the portfolio.
+# Cases come from _data/cases.yml (`vertical:` key); `related` are further portfolio slugs and `related_projects`
+# are slugs from _data/projects.yml, shown as plain links.
+- id: ecommerce-crm
+  eyebrow_en: "For e-commerce"
+  eyebrow_uk: "Для e-commerce"
+  h1_en: "Automation for online stores: CRM, payments, parcels and catalogs"
+  h1_uk: "Автоматизація для інтернет-магазинів: CRM, платежі, посилки та каталоги"
+  lede_en: "Orders reach the CRM once, payments turn into fiscal receipts exactly once, parcel statuses move the deal by themselves, and supplier prices reach the marketplaces without hand-fixing. Built into the systems you already use."
+  lede_uk: "Замовлення потрапляють у CRM один раз, оплати перетворюються на фіскальні чеки рівно один раз, статуси посилок самі рухають угоду, а ціни постачальників потрапляють на маркетплейси без ручних правок. Вбудовується у системи, якими ви вже користуєтесь."
+  automates_en: ["Entering orders into the CRM and tracking parcels", "Fiscal receipts after Monobank, LiqPay or cash-on-delivery payments", "Supplier price feeds into Rozetka and Prom.ua price lists", "Caller cards and missed calls as leads"]
+  automates_uk: ["Внесення замовлень у CRM і відстеження посилок", "Фіскальні чеки після оплат Monobank, LiqPay чи післяплати", "Прайс-фіди постачальників у прайси Rozetka та Prom.ua", "Картки клієнтів при дзвінках і пропущені дзвінки як ліди"]
+  related: [marketplace-catalog-sync, omnichannel-inbox]
+  related_projects: [keepincrm]
+- id: ai-backoffice
+  eyebrow_en: "For back office and support"
+  eyebrow_uk: "Для бек-офісу та підтримки"
+  h1_en: "AI and MCP automation for the back office and support"
+  h1_uk: "AI- та MCP-автоматизація бек-офісу і підтримки"
+  lede_en: "AI where it earns its cost, with a person approving what goes out and technical limits on what it can touch: role-based access, logging, spend caps and a rollback path."
+  lede_uk: "AI там, де він окупається, з підтвердженням людиною того, що йде назовні, і технічними межами того, чого він може торкатися: рольовий доступ, логування, ліміти витрат і шлях відкату."
+  automates_en: ["Giving AI agents controlled access to your database, CRM and APIs", "Reply drafts for operators, grounded in your knowledge base", "Handing a conversation from the bot to a person with the context packed", "Qualifying incoming requests before they reach a manager"]
+  automates_uk: ["Контрольований доступ AI-агентів до вашої БД, CRM та API", "Чернетки відповідей для операторів на основі вашої бази знань", "Передача розмови від бота людині зі зібраним контекстом", "Кваліфікація вхідних запитів до того, як вони дійдуть до менеджера"]
+  related: [smart-handoff, ai-action-agent, ai-lead-qualifier, n8n-llm-orchestrator]
+  related_projects: []
+- id: data-analytics
+  eyebrow_en: "For data and monitoring"
+  eyebrow_uk: "Для даних і моніторингу"
+  h1_en: "Data collection, monitoring and analytics that arrive by themselves"
+  h1_uk: "Збір даних, моніторинг та аналітика, що приходять самі"
+  lede_en: "Boards, marketplaces and open registries watched around the clock, filtered to what matters and delivered as an alert or a morning digest, instead of hours of manual searching."
+  lede_uk: "Майданчики, маркетплейси та відкриті реєстри під цілодобовим наглядом, відфільтровані до важливого й доставлені сповіщенням чи ранковим дайджестом замість годин ручного пошуку."
+  automates_en: ["Alerts on new listings with the price gap to the market", "Daily digests of tenders that fit your profile", "Product catalogs collected from marketplaces into import-ready feeds", "Fresh B2B contact lists for a chosen region"]
+  automates_uk: ["Сповіщення про нові оголошення з відхиленням ціни від ринку", "Щоденні дайджести тендерів, що відповідають вашому профілю", "Каталоги товарів з маркетплейсів в імпортні фіди", "Свіжі B2B-списки контактів для обраного регіону"]
+  related: [marketplace-harvester, google-maps-lead-extractor]
+  related_projects: []
