@@ -86,8 +86,39 @@ module Jekyll
       n = 0
       %w[en uk].each do |l|
         n += 1 if write_audit(site, base, site_url, l)
+        n += 1 if write_scan(site, base, site_url, l)
       end
       n
+    end
+
+    # The scan itself is client-side JS; the mirror states its model so an agent can reproduce the arithmetic.
+    def self.write_scan(site, base, site_url, l)
+      sc = site.data["scan"]
+      return false unless sc
+
+      u = sc["ui"]
+      lines = [u["lede_#{l}"], ""]
+      lines << "#{l == "uk" ? "Інтерактивна сторінка" : "Interactive page"}: #{site_url}#{l == "uk" ? "/uk" : ""}/scan/"
+      lines << ""
+      lines << "## #{l == "uk" ? "Питання" : "Questions"}"
+      lines << ""
+      sc["steps"].each_with_index do |s, i|
+        opts = s["options"].map { |o| o[l] }.join(" · ")
+        lines << "#{i + 1}. **#{s["q_#{l}"]}** (#{opts})"
+      end
+      lines << ""
+      lines << "## #{l == "uk" ? "Як рахується результат" : "How the result is counted"}"
+      lines << ""
+      lines << (l == "uk" ? "Години на місяць = годин ручної роботи на тиждень × 4,33 × середня частка автоматизованого серед обраних операцій." : "Hours per month = hours of manual work per week × 4.33 × the average automatable share of the chosen operations.")
+      lines << ""
+      sc["steps"].find { |s| s["id"] == "ops" }["options"].each do |o|
+        lines << "- #{o[l]}: #{(o["share"] * 100).round}% (#{o["kind"]})"
+      end
+      lines << ""
+      lines << "#{l == "uk" ? "Архітектура" : "Architecture"}: #{u["arch_code_#{l}"]} / #{u["arch_ai_#{l}"]} / #{u["arch_hybrid_#{l}"]}."
+      title = l == "uk" ? "Експрес-скан автоматизації" : "Automation Scan"
+      emit(base, "scan.md", site_url, l, "/scan/", title, u["lede_#{l}"], lines.join("\n"))
+      true
     end
 
     def self.write_audit(site, base, site_url, l)

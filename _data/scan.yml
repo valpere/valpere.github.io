@@ -1,0 +1,202 @@
+# Automation Scan (/scan/, layout: scan). All logic runs in the browser; this file is the whole model.
+# Savings (hours/month) = hours of manual work per week × 4.33 × average `share` of the chosen manual operations.
+# `share` is the assumed automatable fraction of an operation: a planning figure, replaced by measured numbers in the audit.
+# Architecture: all chosen operations `code` -> API/code; all `ai` -> AI with human approval; mixed -> hybrid.
+# Case matching: tags of every chosen option are intersected with `scan_tags` of each record in _data/cases.yml.
+ui:
+  eyebrow_en: "Express scan"
+  eyebrow_uk: "Експрес-скан"
+  h1_en: "Where in your process automation pays off"
+  h1_uk: "Де в вашому процесі автоматизація окупається"
+  lede_en: "Seven short questions, and the result appears right here in the browser: hours you can free per month, the right type of architecture, the top three places to automate and matching cases."
+  lede_uk: "Сім коротких питань, і результат одразу тут, у браузері: скільки годин на місяць можна звільнити, який тип архітектури підходить, три головні точки автоматизації та відповідні кейси."
+  micro_en: "Free · No card · The result right in the browser"
+  micro_uk: "Безкоштовно · Без картки · Результат одразу в браузері"
+  start_en: "Start the scan"
+  start_uk: "Почати скан"
+  step_en: "Step"
+  step_uk: "Крок"
+  of_en: "of"
+  of_uk: "з"
+  next_en: "Next"
+  next_uk: "Далі"
+  back_en: "Back"
+  back_uk: "Назад"
+  show_en: "Show the result"
+  show_uk: "Показати результат"
+  again_en: "Start over"
+  again_uk: "Пройти ще раз"
+  multi_hint_en: "Choose all that apply"
+  multi_hint_uk: "Оберіть усе, що підходить"
+  single_hint_en: "Choose one"
+  single_hint_uk: "Оберіть одне"
+  r_hours_en: "hours per month you can free"
+  r_hours_uk: "годин на місяць можна звільнити"
+  r_formula_h_en: "How it is counted"
+  r_formula_h_uk: "Як це пораховано"
+  r_formula_note_en: "A planning estimate from the answers; the audit replaces the assumed shares with measured numbers."
+  r_formula_note_uk: "Орієнтовна оцінка за вашими відповідями; в аудиті припущені частки замінюються виміряними цифрами."
+  r_arch_h_en: "Recommended architecture"
+  r_arch_h_uk: "Рекомендована архітектура"
+  r_points_h_en: "Top automation points"
+  r_points_h_uk: "Головні точки автоматизації"
+  r_cases_h_en: "Matching cases"
+  r_cases_h_uk: "Відповідні кейси"
+  r_brief_h_en: "Your brief"
+  r_brief_h_uk: "Ваш бриф"
+  copy_en: "Copy the brief"
+  copy_uk: "Скопіювати бриф"
+  copied_en: "Copied"
+  copied_uk: "Скопійовано"
+  tg_en: "Copy and open Telegram"
+  tg_uk: "Скопіювати й відкрити Telegram"
+  audit_en: "Order the audit + PoC"
+  audit_uk: "Замовити аудит + PoC"
+  noscript_en: "The scan needs JavaScript. Without it, describe your process in a few sentences in Telegram or order the audit."
+  noscript_uk: "Скану потрібен JavaScript. Без нього опишіть процес кількома реченнями в Telegram або замовте аудит."
+  arch_code_en: "API / code"
+  arch_code_uk: "API / код"
+  arch_ai_en: "AI with human approval"
+  arch_ai_uk: "AI із підтвердженням людиною"
+  arch_hybrid_en: "Hybrid"
+  arch_hybrid_uk: "Гібрид"
+  arch_code_why_en: "Every chosen operation is rule-based, so deterministic code on the APIs of your systems is cheaper and more reliable than AI."
+  arch_code_why_uk: "Усі обрані операції керуються правилами, тож детермінований код на API ваших систем дешевший і надійніший за AI."
+  arch_ai_why_en: "The chosen operations are language-heavy; AI drafts, a person approves, and every action is logged."
+  arch_ai_why_uk: "Обрані операції мовні; AI готує чернетку, людина підтверджує, кожна дія логується."
+  arch_hybrid_why_en: "Rule-based steps run as plain code; the language-heavy ones use AI with human approval. You pay for AI only where it earns its cost."
+  arch_hybrid_why_uk: "Кроки за правилами виконує звичайний код; мовні кроки використовують AI з підтвердженням людиною. Ви платите за AI лише там, де він себе окупає."
+  brief_title_en: "Automation scan brief"
+  brief_title_uk: "Бриф за експрес-сканом"
+  brief_hours_en: "Estimated hours freed"
+  brief_hours_uk: "Орієнтовно звільнить годин"
+steps:
+  - id: industry
+    type: single
+    q_en: "Your industry"
+    q_uk: "Ваша галузь"
+    options:
+      - { id: ecommerce, en: "E-commerce", uk: "Електронна комерція", tags: [orders, catalog] }
+      - { id: b2b, en: "B2B services", uk: "B2B-послуги", tags: [crm, reports] }
+      - { id: resale, en: "Resale, rental, classifieds", uk: "Перепродаж, оренда, оголошення", tags: [listings, monitoring] }
+      - { id: support, en: "Support-heavy business", uk: "Бізнес із великою підтримкою клієнтів", tags: [support, knowledge-base] }
+      - { id: procurement, en: "Public procurement, tenders", uk: "Держзакупівлі, тендери", tags: [monitoring, analytics] }
+      - { id: other, en: "Other", uk: "Інше", tags: [] }
+  - id: team
+    type: single
+    q_en: "Team size"
+    q_uk: "Розмір команди"
+    options:
+      - { id: t1, en: "1–3 people", uk: "1–3 людини", tags: [] }
+      - { id: t2, en: "4–10 people", uk: "4–10 людей", tags: [] }
+      - { id: t3, en: "11–50 people", uk: "11–50 людей", tags: [] }
+      - { id: t4, en: "50+ people", uk: "50+ людей", tags: [] }
+  - id: channels
+    type: multi
+    q_en: "Where requests and orders come from"
+    q_uk: "Звідки надходять заявки й замовлення"
+    options:
+      - { id: site, en: "Website or shop", uk: "Сайт чи магазин", tags: [orders, webhooks] }
+      - { id: telegram, en: "Telegram", uk: "Telegram", tags: [telegram] }
+      - { id: social, en: "Instagram, Viber, other messengers", uk: "Instagram, Viber, інші месенджери", tags: [telegram, support] }
+      - { id: phone, en: "Phone calls", uk: "Телефонні дзвінки", tags: [telephony] }
+      - { id: email, en: "Email", uk: "Email", tags: [support] }
+      - { id: marketplaces, en: "Marketplaces", uk: "Маркетплейси", tags: [marketplaces, catalog] }
+  - id: volume
+    type: single
+    q_en: "Requests or orders per month"
+    q_uk: "Заявок чи замовлень на місяць"
+    options:
+      - { id: v1, en: "Up to 100", uk: "До 100", tags: [] }
+      - { id: v2, en: "100–500", uk: "100–500", tags: [] }
+      - { id: v3, en: "500–2,000", uk: "500–2 000", tags: [] }
+      - { id: v4, en: "2,000+", uk: "2 000+", tags: [] }
+  - id: systems
+    type: multi
+    q_en: "Systems you use now"
+    q_uk: "Системи, якими користуєтесь зараз"
+    options:
+      - { id: crm, en: "CRM", uk: "CRM", tags: [crm] }
+      - { id: sheets, en: "Spreadsheets", uk: "Таблиці", tags: [reports] }
+      - { id: messengers, en: "Messengers", uk: "Месенджери", tags: [telegram] }
+      - { id: erp, en: "1C / ERP", uk: "1С / ERP", tags: [database] }
+      - { id: shop, en: "Website or online store", uk: "Сайт чи інтернет-магазин", tags: [orders] }
+      - { id: pay, en: "Payments and fiscal register", uk: "Платежі та фіскальна каса", tags: [payments, receipts] }
+  - id: ops
+    type: multi
+    q_en: "Manual operations that eat time"
+    q_uk: "Ручні операції, що з'їдають час"
+    options:
+      - id: crm-entry
+        en: "Entering orders and requests into the CRM"
+        uk: "Внесення замовлень і заявок у CRM"
+        kind: code
+        share: 0.8
+        tags: [crm, orders, webhooks]
+        how_en: "A webhook creates each deal in the CRM exactly once, so nobody re-types it."
+        how_uk: "Вебхук створює кожну угоду в CRM рівно один раз, тож ніхто нічого не передруковує."
+      - id: quotes
+        en: "Preparing quotes"
+        uk: "Підготовка комерційних пропозицій"
+        kind: ai
+        share: 0.5
+        tags: [ai, crm]
+        how_en: "A quote draft from the request and your price list; a person checks and sends it."
+        how_uk: "Чернетка КП із запиту та вашого прайсу; людина перевіряє й надсилає."
+      - id: replies
+        en: "Answering customers"
+        uk: "Відповіді клієнтам"
+        kind: ai
+        share: 0.4
+        tags: [ai, support, knowledge-base]
+        how_en: "A reply draft with source citations next to the operator's reply box; the operator approves."
+        how_uk: "Чернетка відповіді з посиланнями на джерела біля поля відповіді оператора; оператор підтверджує."
+      - id: reports
+        en: "Reports and analytics"
+        uk: "Звіти й аналітика"
+        kind: code
+        share: 0.8
+        tags: [reports, analytics, database]
+        how_en: "Data is pulled and assembled on a schedule, and the digest arrives in Telegram or email."
+        how_uk: "Дані збираються за розкладом, а дайджест приходить у Telegram чи на email."
+      - id: collection
+        en: "Collecting data from sites and boards"
+        uk: "Збір даних із сайтів і майданчиків"
+        kind: code
+        share: 0.9
+        tags: [scraping, monitoring, listings]
+        how_en: "Monitoring runs on its own, and only new and relevant items reach you."
+        how_uk: "Моніторинг працює сам, і до вас доходять лише нові та доречні позиції."
+      - id: tracking
+        en: "Tracking statuses (parcels, payments)"
+        uk: "Відстеження статусів (посилки, оплати)"
+        kind: code
+        share: 0.9
+        tags: [parcels, payments, crm]
+        how_en: "Statuses are polled in batches and move the deal and notify the customer by themselves."
+        how_uk: "Статуси опитуються пакетами, самі рухають угоду й повідомляють клієнта."
+      - id: receipts
+        en: "Receipts and documents"
+        uk: "Чеки й документи"
+        kind: code
+        share: 0.9
+        tags: [receipts, payments]
+        how_en: "A confirmed payment produces its receipt or document exactly once, without a manual step."
+        how_uk: "Підтверджена оплата породжує свій чек чи документ рівно один раз, без ручного кроку."
+      - id: catalog
+        en: "Updating prices and catalog"
+        uk: "Оновлення прайсів і каталогу"
+        kind: code
+        share: 0.85
+        tags: [catalog, feeds, marketplaces, prices]
+        how_en: "The supplier feed becomes validated price lists for the marketplaces and syncs your store."
+        how_uk: "Фід постачальника перетворюється на перевірені прайси для маркетплейсів і синхронізує ваш магазин."
+  - id: hours
+    type: single
+    q_en: "Hours of manual work per week (all chosen operations together)"
+    q_uk: "Годин ручної роботи на тиждень (усі обрані операції разом)"
+    options:
+      - { id: h1, en: "Under 5", uk: "До 5", value: 3, tags: [] }
+      - { id: h2, en: "5–15", uk: "5–15", value: 10, tags: [] }
+      - { id: h3, en: "15–40", uk: "15–40", value: 25, tags: [] }
+      - { id: h4, en: "40+", uk: "40+", value: 50, tags: [] }
