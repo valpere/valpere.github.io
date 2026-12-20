@@ -1,0 +1,250 @@
+---
+layout: default
+---
+{% assign uk = false %}{% if site.active_lang == 'uk' %}{% assign uk = true %}{% endif %}
+{% assign u = site.data.scan.ui %}
+{%- assign lang_prefix = '' -%}{%- if uk -%}{%- assign lang_prefix = '/uk' -%}{%- endif -%}
+<section class="t-wrap t-page-head">
+  <p class="t-eyebrow">{% if uk %}{{ u.eyebrow_uk }}{% else %}{{ u.eyebrow_en }}{% endif %}</p>
+  <h1 class="t-slab">{% if uk %}{{ u.h1_uk }}{% else %}{{ u.h1_en }}{% endif %}</h1>
+  <p class="t-lede">{% if uk %}{{ u.lede_uk }}{% else %}{{ u.lede_en }}{% endif %}</p>
+  <p class="t-micro">{% if uk %}{{ u.micro_uk }}{% else %}{{ u.micro_en }}{% endif %}</p>
+</section>
+<section class="t-wrap t-block t-end" id="scan" aria-live="polite">
+  <noscript>
+    <p class="t-lede">{% if uk %}{{ u.noscript_uk }}{% else %}{{ u.noscript_en }}{% endif %}</p>
+    <div class="t-cta">
+      <a class="t-pill t-pill--solid t-pill--big" href="{{ '/audit/' | relative_url }}">{% if uk %}{{ u.audit_uk }}{% else %}{{ u.audit_en }}{% endif %}</a>
+      <a class="t-pill t-pill--ghost t-pill--big" href="{{ site.data.social.telegram.url }}">Telegram</a>
+    </div>
+  </noscript>
+</section>
+<script type="application/json" id="scan-data">
+{
+  "lang": "{% if uk %}uk{% else %}en{% endif %}",
+  "ui": {{ u | jsonify }},
+  "steps": {{ site.data.scan.steps | jsonify }},
+  "audit_url": "{{ '/audit/' | relative_url }}",
+  "telegram_url": {{ site.data.social.telegram.url | jsonify }},
+  "cases": [{% for c in site.data.cases %}{% assign pf = site.data.portfolio | where: "slug", c.slug | first %}
+    {
+      "id": {{ c.id | jsonify }},
+      "scan_tags": {{ c.scan_tags | jsonify }},
+      "title_en": {{ pf.client | split: ' — ' | last | jsonify }},
+      "title_uk": {{ pf.client_uk | default: pf.client | split: ' — ' | last | jsonify }},
+      "url": "{{ lang_prefix }}{{ pf.permalink }}",
+      "flow_en": {{ c.flow_en | jsonify }},
+      "flow_uk": {{ c.flow_uk | jsonify }}
+    }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('scan-data').textContent);
+  var L = D.lang, U = D.ui;
+  var root = document.getElementById('scan');
+  var steps = D.steps;
+  var answers = {}; // step id -> array of option ids
+  var cur = 0;
+  var WEEKS = L === 'uk' ? '4,33' : '4.33';
+
+  function tr(o, k) { return o[k + '_' + L] || o[k + '_en'] || ''; }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function clear() { while (root.firstChild) root.removeChild(root.firstChild); }
+  function opt(step, id) { return step.options.filter(function (o) { return o.id === id; })[0]; }
+  function picked(stepId) { return answers[stepId] || []; }
+  function stepById(id) { return steps.filter(function (s) { return s.id === id; })[0]; }
+  function fmt(n) { return (Math.round(n * 10) / 10).toString().replace('.', L === 'uk' ? ',' : '.'); }
+
+  function renderIntro() {
+    clear();
+    var b = el('button', 't-pill t-pill--solid t-pill--big', tr(U, 'start') + ' →');
+    b.type = 'button';
+    b.addEventListener('click', function () { cur = 0; renderStep(); });
+    root.appendChild(b);
+  }
+
+  function renderStep() {
+    clear();
+    var s = steps[cur];
+    var wrap = el('div', 't-scan-step');
+    wrap.appendChild(el('p', 't-eyebrow', tr(U, 'step') + ' ' + (cur + 1) + ' ' + tr(U, 'of') + ' ' + steps.length));
+    var fs = el('fieldset', 't-scan-fs');
+    fs.appendChild(el('legend', 't-slab t-scan-q', tr(s, 'q')));
+    fs.appendChild(el('p', 't-case-note', tr(U, s.type === 'multi' ? 'multi_hint' : 'single_hint')));
+    var chips = el('div', 't-chips t-scan-chips');
+    var next = el('button', 't-pill t-pill--solid t-pill--big', (cur === steps.length - 1 ? tr(U, 'show') : tr(U, 'next')) + ' →');
+    next.type = 'button';
+    function sync() { next.disabled = picked(s.id).length === 0; }
+    s.options.forEach(function (o) {
+      var b = el('button', null, o[L] || o.en);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', picked(s.id).indexOf(o.id) >= 0 ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        var cur_ = picked(s.id).slice();
+        var i = cur_.indexOf(o.id);
+        if (s.type === 'single') { cur_ = [o.id]; }
+        else if (i >= 0) { cur_.splice(i, 1); } else { cur_.push(o.id); }
+        answers[s.id] = cur_;
+        Array.prototype.forEach.call(chips.children, function (c, idx) {
+          c.setAttribute('aria-pressed', cur_.indexOf(s.options[idx].id) >= 0 ? 'true' : 'false');
+        });
+        sync();
+      });
+      chips.appendChild(b);
+    });
+    fs.appendChild(chips);
+    wrap.appendChild(fs);
+    var nav = el('div', 't-cta');
+    if (cur > 0) {
+      var back = el('button', 't-pill t-pill--ghost t-pill--big', '← ' + tr(U, 'back'));
+      back.type = 'button';
+      back.addEventListener('click', function () { cur--; renderStep(); });
+      nav.appendChild(back);
+    }
+    next.addEventListener('click', function () {
+      if (cur < steps.length - 1) { cur++; renderStep(); } else { renderResult(); }
+    });
+    nav.appendChild(next);
+    wrap.appendChild(nav);
+    root.appendChild(wrap);
+    sync();
+    var first = chips.querySelector('button');
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function compute() {
+    var opsStep = stepById('ops'), hoursStep = stepById('hours');
+    var ops = picked('ops').map(function (id) { return opt(opsStep, id); });
+    var weekly = opt(hoursStep, picked('hours')[0]).value;
+    var avg = ops.reduce(function (a, o) { return a + o.share; }, 0) / ops.length;
+    var monthly = weekly * 4.33 * avg;
+    var kinds = {};
+    ops.forEach(function (o) { kinds[o.kind] = true; });
+    var arch = kinds.code && kinds.ai ? 'hybrid' : (kinds.ai ? 'ai' : 'code');
+    var points = ops.slice().sort(function (a, b) { return b.share - a.share; }).slice(0, 3);
+    var tags = {};
+    steps.forEach(function (s) {
+      picked(s.id).forEach(function (id) { (opt(s, id).tags || []).forEach(function (t) { tags[t] = true; }); });
+    });
+    ops.forEach(function (o) { (o.tags || []).forEach(function (t) { tags[t] = true; }); });
+    var scored = D.cases.map(function (c, i) {
+      var sc = c.scan_tags.filter(function (t) { return tags[t]; }).length;
+      if (arch === 'code' && c.scan_tags.indexOf('ai') >= 0) sc -= 2; // do not show an AI case under a code-only recommendation
+      return { c: c, score: sc, i: i };
+    });
+    scored.sort(function (a, b) { return b.score - a.score || a.i - b.i; });
+    var matched = scored.filter(function (x) { return x.score > 0; }).slice(0, 3);
+    if (!matched.length) matched = scored.slice(0, 3);
+    return { ops: ops, weekly: weekly, avg: avg, monthly: monthly, arch: arch, points: points, cases: matched.map(function (x) { return x.c; }) };
+  }
+
+  function labels(stepId) {
+    var s = stepById(stepId);
+    return picked(stepId).map(function (id) { var o = opt(s, id); return o[L] || o.en; });
+  }
+
+  function briefText(r) {
+    var lines = [tr(U, 'brief_title')];
+    steps.forEach(function (s) { lines.push(tr(s, 'q') + ': ' + labels(s.id).join(', ')); });
+    lines.push(tr(U, 'brief_hours') + ': ~' + fmt(r.monthly) + ' (' + fmt(r.weekly) + ' × ' + WEEKS + ' × ' + fmt(r.avg) + ')');
+    lines.push(tr(U, 'r_arch_h') + ': ' + tr(U, 'arch_' + r.arch));
+    lines.push(tr(U, 'r_points_h') + ': ' + r.points.map(function (o) { return o[L] || o.en; }).join('; '));
+    lines.push(tr(U, 'r_cases_h') + ': ' + r.cases.map(function (c) { return tr(c, 'title') + ' — ' + location.origin + c.url; }).join('; '));
+    return lines.join('\n');
+  }
+
+  function renderResult() {
+    clear();
+    var r = compute();
+    var out = el('div', 't-scan-result');
+
+    var head = el('div', 't-panel t-scan-hero');
+    head.appendChild(el('p', 't-scan-big t-slab', '≈ ' + fmt(r.monthly)));
+    head.appendChild(el('p', 't-scan-big-l', tr(U, 'r_hours')));
+    out.appendChild(head);
+
+    var f = el('div', 't-case-cell');
+    f.appendChild(el('h2', 't-case-h', tr(U, 'r_formula_h')));
+    f.appendChild(el('p', 't-formula', fmt(r.weekly) + ' × ' + WEEKS + ' × ' + fmt(r.avg) + ' = ' + fmt(r.monthly)));
+    f.appendChild(el('p', 't-case-note', (L === 'uk' ? 'год/тиждень × тижнів на місяць × середня частка автоматизованого. ' : 'hours/week × weeks per month × average automatable share. ') + tr(U, 'r_formula_note')));
+    out.appendChild(f);
+
+    var a = el('div', 't-case-cell');
+    a.appendChild(el('h2', 't-case-h', tr(U, 'r_arch_h')));
+    a.appendChild(el('p', 't-scan-arch', tr(U, 'arch_' + r.arch)));
+    a.appendChild(el('p', null, tr(U, 'arch_' + r.arch + '_why')));
+    out.appendChild(a);
+
+    var p = el('div', 't-case-cell');
+    p.appendChild(el('h2', 't-case-h', tr(U, 'r_points_h')));
+    var ol = el('ol', 't-scan-points');
+    r.points.forEach(function (o) {
+      var li = el('li');
+      li.appendChild(el('strong', null, o[L] || o.en));
+      li.appendChild(el('span', null, ' — ' + tr(o, 'how')));
+      ol.appendChild(li);
+    });
+    p.appendChild(ol);
+    out.appendChild(p);
+
+    var c = el('div', 't-case-cell');
+    c.appendChild(el('h2', 't-case-h', tr(U, 'r_cases_h')));
+    var ul = el('ul', 't-scan-cases');
+    r.cases.forEach(function (x) {
+      var li = el('li');
+      var link = el('a', null, tr(x, 'title'));
+      link.href = x.url;
+      li.appendChild(link);
+      li.appendChild(el('p', 't-case-note', tr(x, 'flow')));
+      ul.appendChild(li);
+    });
+    c.appendChild(ul);
+    out.appendChild(c);
+
+    var bf = el('div', 't-case-cell');
+    bf.appendChild(el('h2', 't-case-h', tr(U, 'r_brief_h')));
+    var ta = el('textarea', 't-scan-brief');
+    ta.readOnly = true;
+    ta.rows = 12;
+    ta.value = briefText(r);
+    bf.appendChild(ta);
+    var act = el('div', 't-cta');
+    var copy = el('button', 't-pill t-pill--solid', tr(U, 'copy'));
+    copy.type = 'button';
+    function doCopy(done) {
+      function ok() { copy.textContent = tr(U, 'copied'); setTimeout(function () { copy.textContent = tr(U, 'copy'); }, 1800); if (done) done(); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(ok, function () { ta.select(); document.execCommand('copy'); ok(); });
+      } else { ta.select(); document.execCommand('copy'); ok(); }
+    }
+    copy.addEventListener('click', function () { doCopy(); });
+    var tg = el('a', 't-pill t-pill--ghost', tr(U, 'tg'));
+    tg.href = D.telegram_url;
+    tg.target = '_blank';
+    tg.rel = 'noopener noreferrer';
+    tg.addEventListener('click', function () { doCopy(); });
+    var au = el('a', 't-pill t-pill--ghost', tr(U, 'audit'));
+    au.href = D.audit_url;
+    act.appendChild(copy); act.appendChild(tg); act.appendChild(au);
+    bf.appendChild(act);
+    out.appendChild(bf);
+
+    var again = el('button', 't-pill t-pill--ghost', tr(U, 'again'));
+    again.type = 'button';
+    again.addEventListener('click', function () { answers = {}; cur = 0; renderIntro(); });
+    out.appendChild(again);
+
+    root.appendChild(out);
+    out.scrollIntoView({ block: 'start' });
+  }
+
+  renderIntro();
+})();
+</script>
