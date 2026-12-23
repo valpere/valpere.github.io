@@ -70,6 +70,10 @@ lang_alt: /portfolio/technical-seo-audit/
 | Кешування і медіа | `Cache-Control: private`, 40% фото без WebP | Публічне кешування + повна WebP/lazy-оптимізація |
 | Серверна гігієна | Відкритий `composer.json` / директорії експорту | Закрито на Nginx + увімкнено `HSTS`/`X-Frame-Options` |
 
+## Архітектурна схема
+
+![Архітектурна схема](/portfolio/assets/images/technical-seo-audit/technical-seo-audit-flow-uk-1-1400x620.png)
+
 ## Артефакти для клієнта (Deliverables)
 
 1. **Таблиця помилок** (Google Sheets / XLSX / HTML) із фільтрами за пріоритетом (`Critical`, `High`, `Medium`, `Low`), URL-списками, скріншотами й точним способом виправлення.

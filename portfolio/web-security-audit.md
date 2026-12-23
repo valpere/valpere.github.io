@@ -65,6 +65,10 @@ Owners of SaaS products, online stores, educational platforms and businesses wit
 
 ---
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/web-security-audit/web-security-audit-flow-en-1-1120x370.png)
+
 ## Artifacts for the client (Deliverables)
 
 1. **A security audit report** split into Critical / High / Medium / Info with reproduction steps.

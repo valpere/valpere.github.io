@@ -57,6 +57,10 @@ lang_alt: /portfolio/web-security-audit/
 | Платіжні колбеки | Приймаються без перевірки підпису / суми | Верифікація HMAC/ECDSA-підпису + ідемпотентність |
 | Форми й бот-трафік | Відкритий POST без лімітів | Rate-limit Nginx/Redis + Turnstile / Cognitive Gate |
 
+## Архітектурна схема
+
+![Архітектурна схема](/portfolio/assets/images/web-security-audit/web-security-audit-flow-uk-1-1120x370.png)
+
 ## Артефакти для клієнта (Deliverables)
 
 1. **Security Audit Report** із розділенням на Critical / High / Medium / Info та кроками відтворення.

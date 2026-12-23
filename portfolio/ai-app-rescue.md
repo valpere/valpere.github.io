@@ -79,6 +79,10 @@ SaaS, EdTech and e-commerce founders and non-programmer business owners who buil
 
 ---
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/ai-app-rescue/ai-app-rescue-flow-en-1-1350x460.png)
+
 ## Artifacts for the client (Deliverables)
 
 1. **A risk map (Critical / High / Medium / Low)** with links to specific files, tables and servers.
