@@ -61,6 +61,13 @@ lang_alt: /portfolio/web-security-audit/
 
 ---
 
+## Пакети
+
+- **External & Surface Audit** (1–2 дні, 4000–6000 грн або $120–180): периметр, відкриті файли, HTTP-заголовки, SSL, публічні API та базова авторизація.
+- **Deep Code + Server Audit & Hardening** (3–5 днів, 8000–16000 грн або $250–500): повний аудит Auth, RLS та IDOR, конфігурації Nginx, PHP і Docker, патчі, WAF і бекапи.
+
+---
+
 ## Стек
 
 `OWASP` · `Nginx` · `Linux` · `PHP` · `Next.js` · `Go` · `Python` · `Supabase` · `PostgreSQL` · `SSL/TLS` · `WAF` · `Turnstile`

@@ -60,6 +60,13 @@ Related: [web-security-audit](/portfolio/web-security-audit/) · [zero-downtime-
 
 ---
 
+## Packages
+
+- **Technical and SEO Audit** (2 days, $80–150): full crawl, all technical, indexing, speed and security errors, and a prioritized report.
+- **Audit and Technical Fixes** (3–5 days, $200–400): the audit plus fixes in the CMS, template or Nginx: redirects, canonical, caching, WebP, meta templates, security headers.
+
+---
+
 ## Stack
 
 `Screaming Frog` · `Google Search Console` · `PageSpeed Insights` · `Core Web Vitals` · `301 redirects` · `hreflang` · `Schema.org` · `OpenCart` · `WordPress` · `MODX` · `Horoshop`

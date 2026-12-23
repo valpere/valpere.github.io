@@ -62,6 +62,13 @@ lang_alt: /portfolio/technical-seo-audit/
 
 ---
 
+## Пакети
+
+- **Technical & SEO Audit** (2 дні, 2500–5000 грн або $80–150): повний краул, усі технічні, індексаційні, швидкісні й безпекові помилки та пріоритетний звіт.
+- **Audit + Technical Fixes** (3–5 днів, 6000–12000 грн або $200–400): аудит і впровадження правок у CMS, шаблоні чи Nginx: редиректи, canonical, кешування, WebP, мета-шаблони, заголовки безпеки.
+
+---
+
 ## Стек
 
 `Screaming Frog` · `Google Search Console` · `PageSpeed Insights` · `Core Web Vitals` · `301 redirects` · `hreflang` · `Schema.org` · `OpenCart` · `WordPress` · `MODX` · `Хорошоп`
