@@ -78,6 +78,10 @@ Owners of online stores and company sites whose organic traffic falls or does no
 
 ---
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/technical-seo-audit/technical-seo-audit-flow-en-1-1400x620.png)
+
 ## Artifacts for the client (Deliverables)
 
 1. **An error table** (Google Sheets / XLSX / HTML) with priority filters (`Critical`, `High`, `Medium`, `Low`), URL lists, screenshots and the exact way to fix each.

@@ -68,6 +68,10 @@ Teams and business owners whose AI workflows or multi-agent systems keep hitting
 
 ---
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/ai-agent-token-optimization/ai-agent-token-optimization-flow-en-1-1020x1010.png)
+
 ## Artifacts for the client (Deliverables)
 
 1. **A token profiling table** for every step of the current pipeline.
