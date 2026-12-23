@@ -54,6 +54,10 @@ Online stores, service companies and PPC agencies whose conversions in GA4 or Go
 | Attribution of calls and forms | No `gclid`, or lost on navigation | 100% of UTM / click IDs kept in the CRM |
 | Google Ads / Meta training | On clicks and fake leads | On real confirmed payments |
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/marketing-attribution-tracking/marketing-attribution-tracking-flow-en-1-706x774.png)
+
 ## Artifacts for the client (Deliverables)
 
 1. A configured GTM container, a verified `dataLayer` and a report from Tag Assistant / GA4 DebugView.
