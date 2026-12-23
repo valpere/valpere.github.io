@@ -30,8 +30,8 @@ lang_alt: /portfolio/web-security-audit/
 
 ## Пакети (орієнтир)
 
-- *External & Surface Audit (1–2 дні / 4000–6000 UAH або $120–180):* перевірка периметра, відкритих файлів, HTTP-заголовків, SSL, публічних API та базової авторизації.
-- *Deep Code + Server Audit & Hardening (3–5 днів / 8000–16000 UAH або $250–500):* повний аудит Auth/RLS/IDOR, конфігурації Nginx/PHP/Docker, патчі, налаштування WAF та бекапів.
+- *External & Surface Audit (1–2 дні / 4000–6000 UAH):* перевірка периметра, відкритих файлів, HTTP-заголовків, SSL, публічних API та базової авторизації.
+- *Deep Code + Server Audit & Hardening (3–5 днів / 8000–16000 UAH):* повний аудит Auth/RLS/IDOR, конфігурації Nginx/PHP/Docker, патчі, налаштування WAF та бекапів.
 
 ## Типові симптоми («біль клієнта»)
 
