@@ -54,6 +54,10 @@ Owners of service sites, WooCommerce stores and WordPress online schools whose s
 | Mobile PageSpeed | 25–45 | 75–92+ (no loss of functionality) |
 | Updates and changes | Live, risking a "white screen" | Staging → Smoke Test → Production |
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/wordpress-woocommerce-speed/wordpress-woocommerce-speed-flow-en-1-720x329.png)
+
 ## Artifacts for the client (Deliverables)
 
 - A before / after report on PageSpeed, TTFB and disabled or replaced surplus plugins.

@@ -53,6 +53,10 @@ Owners of Horoshop stores with 2–20 suppliers, chains with several Horoshop st
 | Risk of a price or article error | High (human factor) | Blocked by the mismatch report and anomaly threshold |
 | Second site sync | Double work for managers | Automatic for shared categories |
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/horoshop-automation/horoshop-automation-flow-en-1-361x417.png)
+
 ## Artifacts for the client (Deliverables)
 
 - A price consolidation script or service with run instructions, or a configured cron job on a VPS.

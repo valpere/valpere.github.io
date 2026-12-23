@@ -55,6 +55,10 @@ Teams, affiliate and marketing agencies, finance and operations departments that
 | RDP security | Port `3389` often open | Access only through WireGuard / IP whitelist |
 | Recovery after a restart | Manual start, network failure | VMs autostart in order within 1–2 minutes |
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/proxmox-wireguard-infra/proxmox-wireguard-infra-flow-en-1-460x409.png)
+
 ## Artifacts for the client (Deliverables)
 
 - A ready Proxmox cluster with deployed VMs, a verified restart and remote access.
