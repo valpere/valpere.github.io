@@ -16,7 +16,7 @@
   client_uk: "horoshop-automation — Автоматизація Хорошоп: прайси постачальників, ціни, акції та синхронізація"
   role: "Solo Engineer"
   period: "2026"
-  stack: ["Хорошоп", "Horoshop API", "XML", "YML", "CSV", "Excel", "Python", "Go", "Синхронізація залишків", "Прайси постачальників"]
+  stack: ["Horoshop", "Horoshop API", "XML", "YML", "CSV", "Excel", "Python", "Go", "Stock Sync", "Supplier Feeds"]
   summary_en: "Running e-commerce stores on Horoshop with multiple suppliers and manual Excel/XML updates? I build automated catalog pipelines that normalize supplier feeds, apply category/brand margin rules, manage promo prices safely, and keep inventory synced across multiple Horoshop storefronts with anomaly alerts."
   summary_uk: "Магазин на Хорошоп працює з кількома постачальниками, і менеджери щотижня вручну зводять Excel, CSV та XML прайси, плутають артикули, забувають зняти старі акції або розсинхронізуються два магазини з однаковими категоріями."
   permalink: "/portfolio/horoshop-automation/"
