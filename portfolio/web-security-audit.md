@@ -59,6 +59,13 @@ Related: [site-security-cleanup](/portfolio/site-security-cleanup/) · [php-vuln
 
 ---
 
+## Packages
+
+- **External and Surface Audit** (1–2 days, $120–180): perimeter, exposed files, HTTP headers, SSL, public APIs and basic authorization.
+- **Deep Code and Server Audit with Hardening** (3–5 days, $250–500): full Auth, RLS and IDOR audit, Nginx, PHP and Docker configuration, patches, WAF and backups.
+
+---
+
 ## Stack
 
 `OWASP` · `Nginx` · `Linux` · `PHP` · `Next.js` · `Go` · `Python` · `Supabase` · `PostgreSQL` · `SSL/TLS` · `WAF` · `Turnstile`

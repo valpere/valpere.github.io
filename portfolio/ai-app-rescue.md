@@ -59,6 +59,14 @@ Related: [web-security-audit](/portfolio/web-security-audit/) · [audit of busin
 
 ---
 
+## Packages
+
+- **Express Audit** (2 days, $150–200): a risk map for code, database, security and server, plus a fix plan.
+- **Rescue Sprint** (3–5 days, $350–650): the audit, critical vulnerabilities closed, Docker and VPS consolidated, backups set up and a restore verified.
+- **Full Production Hardening** (7–14 days, from $800): refactoring of bottlenecks, CI/CD, tests and monitoring.
+
+---
+
 ## Stack
 
 `Cursor` · `Claude Code` · `Lovable` · `Bolt` · `Supabase` · `Next.js` · `Docker` · `PostgreSQL` · `Nginx` · `Go` · `Python`

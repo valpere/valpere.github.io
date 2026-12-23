@@ -60,6 +60,13 @@ Related: [llm-gateway-agents](/portfolio/llm-gateway-agents/) · [n8n-llm-orches
 
 ---
 
+## Packages
+
+- **Token and Workflow Audit** (2 days, $150): cost analysis, bloated steps found and a plan to cut tokens 3–5x.
+- **Pipeline Refactoring** (3–5 days, $300–550): routine moved to code, compact state and model routing set up.
+
+---
+
 ## Stack
 
 `Claude` · `OpenAI` · `MCP` · `n8n` · `Go` · `Python` · `Prompt Caching` · `Structured Outputs` · `RAG`
