@@ -40,7 +40,7 @@
   client_uk: "technical-seo-audit — Технічний та SEO-аудит сайтів (індексація, Core Web Vitals, 301, безпека)"
   role: "Solo Engineer"
   period: "2026"
-  stack: ["Technical SEO", "Screaming Frog", "Google Search Console", "PageSpeed Insights", "Core Web Vitals", "301 Redirects", "Hreflang", "Schema.org", "OpenCart", "WordPress", "MODX", "Хорошоп"]
+  stack: ["Technical SEO", "Screaming Frog", "Google Search Console", "PageSpeed Insights", "Core Web Vitals", "301 Redirects", "Hreflang", "Schema.org", "OpenCart", "WordPress", "MODX", "Horoshop"]
   summary_en: "Traffic plateaued after a redesign or platform migration? Hidden technical debt—broken 301 chains, indexable filter duplicates, hreflang mismatches, uncached HTML, and bloated assets—quietly kills organic rankings. I perform engineering-grade Technical SEO & performance audits (covering full URL crawls, Core Web Vitals, server/cache config, and exposed files), delivering a prioritized fix-ready report—and I can also implement the technical fixes directly on WordPress, OpenCart, Shopify, or custom stacks."
   summary_uk: "Комплексний технічний та SEO-аудит інтернет-магазинів і корпоративних сайтів (OpenCart, WordPress, MODX, Хорошоп, Next.js) з акцентом на реальні помилки, що ріжуть індексацію, швидкість і конверсію."
   permalink: "/portfolio/technical-seo-audit/"

@@ -100,4 +100,4 @@ Owners of online stores and company sites whose organic traffic falls or does no
 
 ## Stack
 
-`Technical SEO` · `Screaming Frog` · `Google Search Console` · `PageSpeed Insights` · `Core Web Vitals` · `301 Redirects` · `Hreflang` · `Schema.org` · `OpenCart` · `WordPress` · `MODX` · `Хорошоп`
+`Technical SEO` · `Screaming Frog` · `Google Search Console` · `PageSpeed Insights` · `Core Web Vitals` · `301 Redirects` · `Hreflang` · `Schema.org` · `OpenCart` · `WordPress` · `MODX` · `Horoshop`
