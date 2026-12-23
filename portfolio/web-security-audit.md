@@ -1,71 +1,86 @@
 ---
 layout: portfolio-item
-title: "web-security-audit — Web App, SaaS and VPS Security Audit (Auth, RLS, Nginx, Hardening)"
+title: "web-security-audit — Web App, SaaS & VPS Security Audit (Auth, RLS, Nginx, Hardening)"
 permalink: /portfolio/web-security-audit/
 image: /portfolio/assets/images/web-security-audit/hero-0900x0530.png
 ---
 
 ## Overview
 
-A security audit of web applications, SaaS platforms, CRMs and dedicated servers before a launch, before scaling or after suspicious activity. Most production incidents come from predictable misconfigurations: exposed `.env` or `composer.json` files, missing RLS policies, weak webhook verification, absent security headers. The result is a prioritized report with evidence for each finding, ready configuration patches and hardening without downtime.
+Shipping a SaaS product or scaling an e-commerce store on your own VPS? Most production incidents come from predictable misconfigurations: exposed .env or composer.json files, missing RLS policies, weak webhook verification, or absent security headers.
+
+I run focused security audits across Next.js, PHP, Go/Python backends, PostgreSQL/Supabase, and Nginx—delivering reproducible findings, severity-ranked remediation, and clean server hardening without downtime.
+
+What I check and close:
+
+1. Access and authorization: data isolation between users and companies (IDOR, Supabase RLS, administrator roles), protection of forms, tokens and payment callbacks.
+2. Server and web stack configuration: service files and directories open to the outside (`.env`, `composer.json`, backups, admin panels, `.git`), Nginx or Apache settings, PHP-FPM, firewall, access rights on the VPS.
+3. HTTP headers and transport: SSL/TLS, HSTS, Content-Security-Policy, X-Frame-Options, protection against bots, scraping and password brute force (WAF / Turnstile / rate limiting).
+4. Backups: a check that backups are really intact and a scenario for fast recovery of the server and database without downtime for the working site.
+
+Result: a prioritized report with evidence for every vulnerability (critical, high, medium), ready configuration patches and holes closed quickly.
 
 ---
 
-## Typical symptoms
+## Target audience (ICP)
 
-- The site was built by several contractors or with AI, and nobody has checked access rules and server configuration as a whole.
-- The owner is not sure whether a stranger could read other people's orders or download a backup from the server.
-- Traffic spikes, spam through forms or warnings from the host.
+Owners of SaaS products, online stores, educational platforms and businesses with client data on their own VPS or in the cloud.
 
 ---
 
-## What gets checked
+## Packages (indicative)
 
-1. **Perimeter.** `.env`, `.git/`, `composer.json`, `package.json`, export and backup directories, `phpinfo.php`, admin paths.
-2. **Authentication, roles and IDOR.** Object ID substitution, privilege escalation, signature checks on payment webhooks (Monobank, LiqPay, WayForPay, Stripe).
-3. **Database.** RLS in Supabase or PostgreSQL, least privilege for the database user, parameterized SQL.
-4. **Web server and network.** Nginx configuration, PHP and Node versions, security headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options), fail2ban, ufw, Cloudflare WAF.
-5. **Backups and audit log.** Encryption, restricted access to backups, logging of critical actions and a restore scenario.
+- *External & Surface Audit (1–2 days / 4000–6000 UAH or $120–180):* perimeter, exposed files, HTTP headers, SSL, public APIs and basic authorization.
+- *Deep Code + Server Audit & Hardening (3–5 days / 8000–16000 UAH or $250–500):* a full Auth, RLS and IDOR audit, Nginx, PHP and Docker configuration, patches, WAF and backup setup.
 
 ---
 
-## Before and after
+## Typical symptoms ("client pain")
 
-| Area | Typical state | After the fixes |
-|---|---|---|
-| Service files | `/composer.json` or export folders answer `200 OK` | Closed in Nginx (`403` / `404`) |
-| Security headers | No HSTS, CSP or X-Frame-Options | A strict header set that does not break the site |
-| Data isolation | Checked only in the frontend | Enforced in the backend and in database RLS |
-| Payment callbacks | Accepted without signature or amount checks | Signature verification and idempotency |
-| Forms and bots | Open POST without limits | Rate limits and Turnstile |
+- The site was built by different contractors or with AI, and nobody checked access rules and server configuration as a whole.
+- The client is not sure whether a stranger could read other people's orders or documents or download a backup from the server.
+- Periodic load spikes, spam through forms or warnings from the host.
 
 ---
 
-## Deliverables
+## Detailed engineering checklist of work
 
-1. A security audit report split into Critical / High / Medium / Info with reproduction steps.
-2. Configuration fragments: Nginx blocks, security headers, RLS policies, `.htaccess`.
-3. Code patches for IDOR, webhook validation and input sanitization.
-4. A follow-up scan confirming the findings are closed.
-
----
-
-## Patterns from practice
-
-- `composer.json` and an export directory open to the public despite a `robots.txt` rule: `robots.txt` is a hint for crawlers, not access control.
-- No HSTS, CSP or X-Frame-Options combined with `Cache-Control: private` on public pages.
-
-Related: [site-security-cleanup](/portfolio/site-security-cleanup/) · [php-vulnerability-audit](/portfolio/php-vulnerability-audit/).
+1. **Perimeter and exposed resources:** `.env`, `.git/`, `composer.json`, `package.json`, `/assets/export/`, `/backup/`, `/phpinfo.php`, admin paths.
+2. **Authentication, roles and IDOR:** object ID substitution tests, privilege escalation, signature checks on payment webhooks (Monobank / LiqPay / WayForPay / Stripe).
+3. **Database protection:** RLS in Supabase or PostgreSQL, least privilege for the database user, parameterized SQL.
+4. **Web server and network:** audit of `nginx.conf`, PHP and Node versions, headers (`HSTS`, `CSP`, `X-Frame-Options`, `X-Content-Type-Options`), `fail2ban` / `ufw` / Cloudflare WAF.
+5. **Backups and audit log:** encryption, isolated access to backups, logging of critical actions.
 
 ---
 
-## Packages
+## Before → After
 
-- **External and Surface Audit** (1–2 days, $120–180): perimeter, exposed files, HTTP headers, SSL, public APIs and basic authorization.
-- **Deep Code and Server Audit with Hardening** (3–5 days, $250–500): full Auth, RLS and IDOR audit, Nginx, PHP and Docker configuration, patches, WAF and backups.
+| Check | Typical state before the audit | State after the fixes |
+| :--- | :--- | :--- |
+| Service files | `/composer.json` or `/assets/export/` answer `200 OK` | Closed in Nginx (`403` / `404`) |
+| Security headers | Absent (no `HSTS`, `CSP`, `X-Frame-Options`) | A strict header set that does not break the site |
+| Data isolation (IDOR / RLS) | Checked only in the frontend | Strict permission checks in the backend and database RLS |
+| Payment callbacks | Accepted without signature or amount checks | HMAC / ECDSA signature verification and idempotency |
+| Forms and bot traffic | Open POST without limits | Nginx / Redis rate limits and Turnstile / Cognitive Gate |
+
+---
+
+## Artifacts for the client (Deliverables)
+
+1. **A security audit report** split into Critical / High / Medium / Info with reproduction steps.
+2. **Ready configuration fragments** (Nginx blocks, security headers, RLS policies, `.htaccess`).
+3. **Code patches** to close IDOR, validate webhooks and sanitize input.
+4. **A control scan after the fixes** (confirmation that every hole found is closed).
+
+---
+
+## Typical real findings (anonymized patterns)
+
+- `composer.json` (`HTTP 200`) and the export directory `/assets/export/` (`HTTP 200`) open to the outside despite a ban in `robots.txt` (`robots.txt` is not access control, only an instruction for search robots).
+- No `HSTS`, `CSP` or `X-Frame-Options`, combined with `Cache-Control: private` on public pages.
 
 ---
 
 ## Stack
 
-`OWASP` · `Nginx` · `Linux` · `PHP` · `Next.js` · `Go` · `Python` · `Supabase` · `PostgreSQL` · `SSL/TLS` · `WAF` · `Turnstile`
+`Security Audit` · `OWASP` · `Nginx` · `Linux` · `PHP` · `Next.js` · `Supabase` · `PostgreSQL` · `SSL` · `WAF` · `Turnstile`

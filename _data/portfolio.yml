@@ -1,48 +1,48 @@
 - slug: "ai-app-rescue"
   category: "ai"
-  client: "ai-app-rescue — Rescue and Audit of AI-Generated Apps before Production"
-  client_uk: "ai-app-rescue — реанімація та аудит AI-проєктів до продакшену"
+  client: "ai-app-rescue — AI-Generated & Vibe-Coded App Rescue, Audit, and Production Hardening"
+  client_uk: "ai-app-rescue — Реанімація та аудит AI-проєктів (Cursor, Claude, Lovable) до продакшену"
   role: "Solo Engineer"
   period: "2026"
-  stack: ["Cursor", "Claude Code", "Lovable", "Supabase", "Docker", "Next.js", "PostgreSQL", "Nginx", "Вайбкод", "Аудит коду"]
-  summary_en: "For an MVP built with Cursor, Claude Code, Lovable or Bolt that hits bugs, security gaps or Docker and VPS chaos before launch: an audit of code, access rules and server, critical fixes, verified backup and restore, and a roadmap without a rewrite from scratch."
-  summary_uk: "Для прототипу з Cursor, Claude Code, Lovable чи Bolt, який перед запуском ламається, має діри безпеки або хаос на VPS: аудит коду, доступів і сервера, критичні фікси, перевірені бекапи з відновленням і план без переписування з нуля."
+  stack: ["Cursor", "Claude Code", "Lovable", "Bolt", "Supabase", "Next.js", "Docker", "PostgreSQL", "Nginx", "Go", "Python", "Security Audit"]
+  summary_en: "Built an MVP with Cursor, Claude Code, Lovable, or Bolt—and now hitting bugs, security gaps, or Docker/VPS chaos before launch? I step in as a senior backend & infrastructure engineer to audit, stabilize, and harden AI-generated codebases for production: locking down Supabase RLS and auth boundaries, removing leaked keys, consolidating bloated containers, and setting up verified backup-and-restore pipelines."
+  summary_uk: "Проєкт швидко зібрали за допомогою Cursor, Claude Code, ChatGPT, Lovable або Bolt, але перед запуском на реальних користувачах почалися збої, повільна робота, хаос у контейнерах або ризики втрати даних."
   permalink: "/portfolio/ai-app-rescue/"
   hero_image: "/portfolio/assets/images/ai-app-rescue/hero-0900x0530.png"
 
 - slug: "ai-agent-token-optimization"
   category: "ai"
-  client: "ai-agent-token-optimization — AI Agent Cost and Token Optimization"
-  client_uk: "ai-agent-token-optimization — оптимізація AI-агентів та економія токенів"
+  client: "ai-agent-token-optimization — AI Agent Cost & Token Optimization (Claude, OpenAI, n8n, MCP Pipelines)"
+  client_uk: "ai-agent-token-optimization — Оптимізація AI-агентів та економія токенів (Claude, ChatGPT, n8n, MCP)"
   role: "Solo Engineer"
   period: "2026"
-  stack: ["Claude", "OpenAI", "MCP", "n8n", "Prompt Caching", "Go", "Python", "Structured Outputs", "RAG"]
-  summary_en: "Cuts token usage and latency of AI agent pipelines by 3–5x: deterministic work moves to code, agents hand over a compact state instead of the chat log, steps are routed between light and top models, with budget limits and checks in code."
-  summary_uk: "Скорочує витрати токенів і час виконання AI-пайплайнів у 3–5 разів: рутина переходить у код, агенти передають компактний стан замість переписки, кроки розподіляються між легкими й топовими моделями, є ліміти бюджету та перевірки в коді."
+  stack: ["LLM", "Claude", "OpenAI", "MCP", "n8n", "Python", "Go", "Prompt Caching", "Structured Outputs", "RAG"]
+  summary_en: "Are your AI agents burning through Claude/OpenAI quotas or taking minutes to finish simple tasks? Most multi-agent setups waste 70–80% of tokens re-reading raw chat logs and asking LLMs to do deterministic work (parsing, validation, deduplication, status routing)."
+  summary_uk: "AI-система працює, але постійно впирається в ліміти підписок ChatGPT/Claude або спалює API-бюджет, роздуває контекст у довгих ланцюжках (сотні повідомлень між агентами) й гальмує на простих задачах."
   permalink: "/portfolio/ai-agent-token-optimization/"
   hero_image: "/portfolio/assets/images/ai-agent-token-optimization/hero-0900x0530.png"
 
 - slug: "web-security-audit"
   category: "security"
-  client: "web-security-audit — Web App, SaaS and VPS Security Audit"
-  client_uk: "web-security-audit — security-аудит вебзастосунків, SaaS і серверів"
+  client: "web-security-audit — Web App, SaaS & VPS Security Audit (Auth, RLS, Nginx, Hardening)"
+  client_uk: "web-security-audit — Security-аудит вебзастосунків, SaaS і серверів (Auth, RLS, Nginx, VPS)"
   role: "Solo Security Engineer"
   period: "2026"
-  stack: ["OWASP", "Nginx", "Linux", "Supabase", "PostgreSQL", "PHP", "Next.js", "WAF", "Аудит безпеки"]
-  summary_en: "Security audit of web apps, SaaS, CRMs and servers: access isolation and IDOR, RLS, payment webhooks, exposed files, security headers and backups, with a severity-ranked report, configuration patches and hardening without downtime."
-  summary_uk: "Аудит безпеки вебзастосунків, SaaS, CRM і серверів: ізоляція доступів та IDOR, RLS, платіжні вебхуки, відкриті файли, заголовки безпеки й бекапи, зі звітом за пріоритетами, патчами конфігурації та захистом без простою."
+  stack: ["Security Audit", "OWASP", "Nginx", "Linux", "PHP", "Next.js", "Supabase", "PostgreSQL", "SSL", "WAF", "Turnstile"]
+  summary_en: "Shipping a SaaS product or scaling an e-commerce store on your own VPS? Most production incidents come from predictable misconfigurations: exposed .env or composer.json files, missing RLS policies, weak webhook verification, or absent security headers. I run focused security audits across Next.js, PHP, Go/Python backends, PostgreSQL/Supabase, and Nginx—delivering reproducible findings, severity-ranked remediation, and clean server hardening without downtime."
+  summary_uk: "Професійний аудит безпеки вебзастосунків, SaaS-платформ, CRM і виділених серверів перед запуском, масштабуванням або після підозрілої активності."
   permalink: "/portfolio/web-security-audit/"
   hero_image: "/portfolio/assets/images/web-security-audit/hero-0900x0530.png"
 
 - slug: "technical-seo-audit"
   category: "web"
-  client: "technical-seo-audit — Technical SEO and Site Health Audit"
-  client_uk: "technical-seo-audit — технічний та SEO-аудит сайтів"
+  client: "technical-seo-audit — Technical SEO, Performance & Site Health Audit (Crawl, CWV, 301, Security)"
+  client_uk: "technical-seo-audit — Технічний та SEO-аудит сайтів (індексація, Core Web Vitals, 301, безпека)"
   role: "Solo Engineer"
   period: "2026"
-  stack: ["Technical SEO", "Core Web Vitals", "Screaming Frog", "Search Console", "301 redirects", "hreflang", "Schema.org", "OpenCart", "WordPress", "SEO-аудит"]
-  summary_en: "Engineering-grade technical SEO audit of stores and company sites: full crawl, indexing, redirects and canonicals, hreflang, Core Web Vitals, caching and exposed files, with a prioritized fix-ready report and optional implementation."
-  summary_uk: "Інженерний технічний та SEO-аудит магазинів і корпоративних сайтів: повний краул, індексація, редиректи й canonical, hreflang, Core Web Vitals, кеш і відкриті файли, зі звітом за пріоритетами та можливістю впровадити правки."
+  stack: ["Technical SEO", "Screaming Frog", "Google Search Console", "PageSpeed Insights", "Core Web Vitals", "301 Redirects", "Hreflang", "Schema.org", "OpenCart", "WordPress", "MODX", "Хорошоп"]
+  summary_en: "Traffic plateaued after a redesign or platform migration? Hidden technical debt—broken 301 chains, indexable filter duplicates, hreflang mismatches, uncached HTML, and bloated assets—quietly kills organic rankings. I perform engineering-grade Technical SEO & performance audits (covering full URL crawls, Core Web Vitals, server/cache config, and exposed files), delivering a prioritized fix-ready report—and I can also implement the technical fixes directly on WordPress, OpenCart, Shopify, or custom stacks."
+  summary_uk: "Комплексний технічний та SEO-аудит інтернет-магазинів і корпоративних сайтів (OpenCart, WordPress, MODX, Хорошоп, Next.js) з акцентом на реальні помилки, що ріжуть індексацію, швидкість і конверсію."
   permalink: "/portfolio/technical-seo-audit/"
   hero_image: "/portfolio/assets/images/technical-seo-audit/hero-0900x0530.png"
 

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:y="http://www.yworks.com/xml/graphml">
+  <key for="node" id="d6" yfiles.type="nodegraphics"/>
+  <key for="edge" id="d10" yfiles.type="edgegraphics"/>
+  <graph edgedefault="directed" id="G">
+    <node id="S"><data key="d6"><y:ShapeNode><y:Geometry height="110" width="270" x="0" y="240"/><y:Fill color="#FED74F" transparent="false"/><y:BorderStyle color="#1F1F1F" type="line" width="2.0"/><y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="15" fontStyle="bold" modelName="internal" modelPosition="c" textColor="#1F1F1F" visible="true">Sitemap + Full Site Crawl</y:NodeLabel><y:Shape type="roundrectangle"/></y:ShapeNode></data></node>
+    <node id="A"><data key="d6"><y:ShapeNode><y:Geometry height="110" width="270" x="380" y="0"/><y:Fill color="#168A53" transparent="false"/><y:BorderStyle color="#168A53" type="line" width="2.0"/><y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="15" fontStyle="bold" modelName="internal" modelPosition="c" textColor="#FFFFFF" visible="true">HTTP / 301 / 404 / Canonical</y:NodeLabel><y:Shape type="roundrectangle"/></y:ShapeNode></data></node>
+    <node id="B"><data key="d6"><y:ShapeNode><y:Geometry height="110" width="270" x="380" y="160"/><y:Fill color="#168A53" transparent="false"/><y:BorderStyle color="#168A53" type="line" width="2.0"/><y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="15" fontStyle="bold" modelName="internal" modelPosition="c" textColor="#FFFFFF" visible="true">Hreflang / Meta / H1 /
+Schema</y:NodeLabel><y:Shape type="roundrectangle"/></y:ShapeNode></data></node>
+    <node id="C"><data key="d6"><y:ShapeNode><y:Geometry height="110" width="270" x="380" y="320"/><y:Fill color="#168A53" transparent="false"/><y:BorderStyle color="#168A53" type="line" width="2.0"/><y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="15" fontStyle="bold" modelName="internal" modelPosition="c" textColor="#FFFFFF" visible="true">PageSpeed / Cache / Media</y:NodeLabel><y:Shape type="roundrectangle"/></y:ShapeNode></data></node>
+    <node id="D"><data key="d6"><y:ShapeNode><y:Geometry height="110" width="270" x="380" y="480"/><y:Fill color="#168A53" transparent="false"/><y:BorderStyle color="#168A53" type="line" width="2.0"/><y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="15" fontStyle="bold" modelName="internal" modelPosition="c" textColor="#FFFFFF" visible="true">Forms / Mobile / Security
+Headers</y:NodeLabel><y:Shape type="roundrectangle"/></y:ShapeNode></data></node>
+    <node id="R"><data key="d6"><y:ShapeNode><y:Geometry height="110" width="270" x="760" y="240"/><y:Fill color="#2A2A2A" transparent="false"/><y:BorderStyle color="#2A2A2A" type="line" width="2.0"/><y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="15" fontStyle="bold" modelName="internal" modelPosition="c" textColor="#FFFFFF" visible="true">Пріоритезований звіт:
+Реальні помилки vs
+Рекомендації</y:NodeLabel><y:Shape type="roundrectangle"/></y:ShapeNode></data></node>
+    <node id="FIX"><data key="d6"><y:ShapeNode><y:Geometry height="110" width="270" x="1100" y="240"/><y:Fill color="#2A2A2A" transparent="false"/><y:BorderStyle color="#2A2A2A" type="line" width="2.0"/><y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="15" fontStyle="bold" modelName="internal" modelPosition="c" textColor="#FFFFFF" visible="true">ТЗ на фікси / Пряме
+впровадження</y:NodeLabel><y:Shape type="roundrectangle"/></y:ShapeNode></data></node>
+    <edge id="e1" source="S" target="A"><data key="d10"><y:PolyLineEdge><y:LineStyle color="#1F1F1F" type="line" width="3.0"/><y:Arrows source="none" target="standard"/></y:PolyLineEdge></data></edge>
+    <edge id="e2" source="S" target="B"><data key="d10"><y:PolyLineEdge><y:LineStyle color="#1F1F1F" type="line" width="3.0"/><y:Arrows source="none" target="standard"/></y:PolyLineEdge></data></edge>
+    <edge id="e3" source="S" target="C"><data key="d10"><y:PolyLineEdge><y:LineStyle color="#1F1F1F" type="line" width="3.0"/><y:Arrows source="none" target="standard"/></y:PolyLineEdge></data></edge>
+    <edge id="e4" source="S" target="D"><data key="d10"><y:PolyLineEdge><y:LineStyle color="#1F1F1F" type="line" width="3.0"/><y:Arrows source="none" target="standard"/></y:PolyLineEdge></data></edge>
+    <edge id="e5" source="A" target="R"><data key="d10"><y:PolyLineEdge><y:LineStyle color="#1F1F1F" type="line" width="3.0"/><y:Arrows source="none" target="standard"/></y:PolyLineEdge></data></edge>
+    <edge id="e6" source="B" target="R"><data key="d10"><y:PolyLineEdge><y:LineStyle color="#1F1F1F" type="line" width="3.0"/><y:Arrows source="none" target="standard"/></y:PolyLineEdge></data></edge>
+    <edge id="e7" source="C" target="R"><data key="d10"><y:PolyLineEdge><y:LineStyle color="#1F1F1F" type="line" width="3.0"/><y:Arrows source="none" target="standard"/></y:PolyLineEdge></data></edge>
+    <edge id="e8" source="D" target="R"><data key="d10"><y:PolyLineEdge><y:LineStyle color="#1F1F1F" type="line" width="3.0"/><y:Arrows source="none" target="standard"/></y:PolyLineEdge></data></edge>
+    <edge id="e9" source="R" target="FIX"><data key="d10"><y:PolyLineEdge><y:LineStyle color="#1F1F1F" type="line" width="3.0"/><y:Arrows source="none" target="standard"/></y:PolyLineEdge></data></edge>
+  </graph>
+</graphml>
