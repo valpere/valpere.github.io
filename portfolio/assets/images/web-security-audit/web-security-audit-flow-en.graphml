@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:y="http://www.yworks.com/xml/graphml">
+  <key for="node" id="d6" yfiles.type="nodegraphics"/>
+  <key for="edge" id="d10" yfiles.type="edgegraphics"/>
+  <graph edgedefault="directed" id="G">
+    <node id="REQ"><data key="d6"><y:ShapeNode><y:Geometry height="110" width="270" x="0" y="0"/><y:Fill color="#FED74F" transparent="false"/><y:BorderStyle color="#1F1F1F" type="line" width="2.0"/><y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="15" fontStyle="bold" modelName="internal" modelPosition="c" textColor="#1F1F1F" visible="true">External request</y:NodeLabel><y:Shape type="roundrectangle"/></y:ShapeNode></data></node>
+    <node id="WAF"><data key="d6"><y:ShapeNode><y:Geometry height="110" width="270" x="410" y="0"/><y:Fill color="#168A53" transparent="false"/><y:BorderStyle color="#168A53" type="line" width="2.0"/><y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="15" fontStyle="bold" modelName="internal" modelPosition="c" textColor="#FFFFFF" visible="true">Cloudflare / Nginx
+Rate-Limit + Security
+Headers</y:NodeLabel><y:Shape type="roundrectangle"/></y:ShapeNode></data></node>
+    <node id="DENY"><data key="d6"><y:ShapeNode><y:Geometry height="110" width="270" x="0" y="230"/><y:Fill color="#2A2A2A" transparent="false"/><y:BorderStyle color="#2A2A2A" type="line" width="2.0"/><y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="15" fontStyle="bold" modelName="internal" modelPosition="c" textColor="#FFFFFF" visible="true">403 / 404</y:NodeLabel><y:Shape type="roundrectangle"/></y:ShapeNode></data></node>
+    <node id="AUTH"><data key="d6"><y:ShapeNode><y:Geometry height="110" width="270" x="820" y="0"/><y:Fill color="#168A53" transparent="false"/><y:BorderStyle color="#168A53" type="line" width="2.0"/><y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="15" fontStyle="bold" modelName="internal" modelPosition="c" textColor="#FFFFFF" visible="true">Auth + RBAC + Webhook
+Signature Check</y:NodeLabel><y:Shape type="roundrectangle"/></y:ShapeNode></data></node>
+    <node id="APP"><data key="d6"><y:ShapeNode><y:Geometry height="110" width="270" x="820" y="230"/><y:Fill color="#2A2A2A" transparent="false"/><y:BorderStyle color="#2A2A2A" type="line" width="2.0"/><y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="15" fontStyle="bold" modelName="internal" modelPosition="c" textColor="#FFFFFF" visible="true">Backend API (Go / Python /
+PHP / Next.js)</y:NodeLabel><y:Shape type="roundrectangle"/></y:ShapeNode></data></node>
+    <node id="DB"><data key="d6"><y:ShapeNode><y:Geometry height="110" width="270" x="410" y="230"/><y:Fill color="#2A2A2A" transparent="false"/><y:BorderStyle color="#2A2A2A" type="line" width="2.0"/><y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="15" fontStyle="bold" modelName="internal" modelPosition="c" textColor="#FFFFFF" visible="true">PostgreSQL / Supabase (RLS +
+Least Privilege)</y:NodeLabel><y:Shape type="roundrectangle"/></y:ShapeNode></data></node>
+    <edge id="e1" source="REQ" target="WAF"><data key="d10"><y:PolyLineEdge><y:LineStyle color="#1F1F1F" type="line" width="3.0"/><y:Arrows source="none" target="standard"/></y:PolyLineEdge></data></edge>
+    <edge id="e2" source="WAF" target="DENY"><data key="d10"><y:PolyLineEdge><y:LineStyle color="#1F1F1F" type="line" width="3.0"/><y:Arrows source="none" target="standard"/><y:EdgeLabel fontFamily="Dialog" fontSize="13" backgroundColor="#FFFFFF" textColor="#1F1F1F" modelName="centered" modelPosition="center" visible="true">Blocked: .env, .git, bots</y:EdgeLabel></y:PolyLineEdge></data></edge>
+    <edge id="e3" source="WAF" target="AUTH"><data key="d10"><y:PolyLineEdge><y:LineStyle color="#1F1F1F" type="line" width="3.0"/><y:Arrows source="none" target="standard"/><y:EdgeLabel fontFamily="Dialog" fontSize="13" backgroundColor="#FFFFFF" textColor="#1F1F1F" modelName="centered" modelPosition="center" visible="true">Validated</y:EdgeLabel></y:PolyLineEdge></data></edge>
+    <edge id="e4" source="AUTH" target="APP"><data key="d10"><y:PolyLineEdge><y:LineStyle color="#1F1F1F" type="line" width="3.0"/><y:Arrows source="none" target="standard"/></y:PolyLineEdge></data></edge>
+    <edge id="e5" source="APP" target="DB"><data key="d10"><y:PolyLineEdge><y:LineStyle color="#1F1F1F" type="line" width="3.0"/><y:Arrows source="none" target="standard"/></y:PolyLineEdge></data></edge>
+  </graph>
+</graphml>
