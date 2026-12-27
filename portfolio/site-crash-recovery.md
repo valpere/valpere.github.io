@@ -43,6 +43,10 @@ Site and shop owners who lose orders while the site is down.
 4. Check of the main scenarios: catalog, cart, forms, admin.
 5. Backups, monitoring, report.
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/site-crash-recovery/site-crash-recovery-flow-en-1-300x860.png)
+
 ## Artifacts
 
 - A backup taken before the work.

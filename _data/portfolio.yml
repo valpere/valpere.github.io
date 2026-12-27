@@ -8,6 +8,8 @@
   summary_en: "Orders from the site, marketplaces and messengers, with statuses copied by hand? I connect them to KeyCRM, sync statuses, send Telegram alerts and escalate overdue orders."
   summary_uk: "Замовлення з сайту, маркетплейсів і месенджерів, а статуси переносять руками? Зводжу все в KeyCRM, синхронізую статуси, налаштовую сповіщення в Telegram і контроль прострочень."
   permalink: "/portfolio/keycrm-integration/"
+  hero_image: "/portfolio/assets/images/keycrm-integration/hero-0900x0530.png"
+  hero_image_uk: "/portfolio/assets/images/keycrm-integration/hero-uk-0900x0530.png"
 
 - slug: "seo-implementation-opencart"
   category: "web"
@@ -19,6 +21,8 @@
   summary_en: "Have an SEO task list nobody implements? I do the 301 redirects, hreflang, canonical and Schema.org on OpenCart or WordPress and report before and after."
   summary_uk: "Є SEO-ТЗ, а робити його нікому? Впроваджую 301-редиректи, hreflang, canonical і Schema.org на OpenCart чи WordPress та звітую «було / стало»."
   permalink: "/portfolio/seo-implementation-opencart/"
+  hero_image: "/portfolio/assets/images/seo-implementation-opencart/hero-0900x0530.png"
+  hero_image_uk: "/portfolio/assets/images/seo-implementation-opencart/hero-uk-0900x0530.png"
 
 - slug: "corporate-email-dns"
   category: "web"
@@ -30,6 +34,8 @@
   summary_en: "Mail from your domain lands in spam or does not arrive? I set up mailboxes, MX, SPF, DKIM, DMARC and SMTP for the site, and check delivery."
   summary_uk: "Листи з домену летять у спам або не доходять? Налаштовую скриньки, MX, SPF, DKIM, DMARC і SMTP для сайту та перевіряю доставлення."
   permalink: "/portfolio/corporate-email-dns/"
+  hero_image: "/portfolio/assets/images/corporate-email-dns/hero-0900x0530.png"
+  hero_image_uk: "/portfolio/assets/images/corporate-email-dns/hero-uk-0900x0530.png"
 
 - slug: "site-crash-recovery"
   category: "web"
@@ -41,6 +47,8 @@
   summary_en: "White screen or 500 error after an update? I take a copy, find the cause in the logs, bring the site back and set up backups and monitoring."
   summary_uk: "Білий екран чи помилка 500 після оновлення? Роблю копію, знаходжу причину в логах, повертаю сайт у роботу й налаштовую резервні копії та моніторинг."
   permalink: "/portfolio/site-crash-recovery/"
+  hero_image: "/portfolio/assets/images/site-crash-recovery/hero-0900x0530.png"
+  hero_image_uk: "/portfolio/assets/images/site-crash-recovery/hero-uk-0900x0530.png"
 
 - slug: "web-concierge"
   category: "ai"

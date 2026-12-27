@@ -45,6 +45,10 @@ lang_alt: /portfolio/keycrm-integration/
 4. Правила сповіщень і SLA в Telegram.
 5. Тест на реальних сценаріях, деплой, інструкція.
 
+## Архітектурна схема
+
+![Архітектурна схема](/portfolio/assets/images/keycrm-integration/keycrm-integration-flow-uk-1-300x860.png)
+
 ## Артефакти для клієнта
 
 - Сервіс інтеграції з кодом та інструкцією.

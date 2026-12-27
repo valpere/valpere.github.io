@@ -40,6 +40,10 @@ Small businesses that need mail on their own domain or whose mail lands in spam.
 4. Delivery tests and header checks.
 5. Access handover and short instructions.
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/corporate-email-dns/corporate-email-dns-flow-en-1-300x860.png)
+
 ## Artifacts
 
 - A before/after table of DNS records.
