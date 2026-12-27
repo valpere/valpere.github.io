@@ -8,6 +8,8 @@
   summary_en: "Visitors leave your site with unanswered questions about price, size or delivery? A web assistant answers 24/7 strictly from your catalog, takes orders inside the chat and hands hard cases to a person. Live demo in the browser."
   summary_uk: "Відвідувачі йдуть із сайту без відповіді про ціну, розмір чи доставку? Веб-консультант відповідає 24/7 строго по вашому каталогу, приймає замовлення прямо в чаті й передає складне людині. Живе демо в браузері."
   permalink: "/portfolio/web-concierge/"
+  hero_image: "/portfolio/assets/images/web-concierge/hero-0900x0530.png"
+  hero_image_uk: "/portfolio/assets/images/web-concierge/hero-uk-0900x0530.png"
 
 - slug: "shop-concierge"
   category: "ai"
