@@ -1,3 +1,47 @@
+- slug: "keycrm-integration"
+  category: "integration"
+  client: "keycrm-integration — KeyCRM Integration and Automation: Messengers, Marketplaces, Alerts and SLA"
+  client_uk: "keycrm-integration — Інтеграція та автоматизація KeyCRM: месенджери, маркетплейси, сповіщення та SLA"
+  role: "Solo Developer"
+  period: "Dec 2026 – ongoing"
+  stack: ["KeyCRM API", "Webhooks", "Go", "Python", "Telegram Bot API", "Rozetka", "Prom"]
+  summary_en: "Orders from the site, marketplaces and messengers, with statuses copied by hand? I connect them to KeyCRM, sync statuses, send Telegram alerts and escalate overdue orders."
+  summary_uk: "Замовлення з сайту, маркетплейсів і месенджерів, а статуси переносять руками? Зводжу все в KeyCRM, синхронізую статуси, налаштовую сповіщення в Telegram і контроль прострочень."
+  permalink: "/portfolio/keycrm-integration/"
+
+- slug: "seo-implementation-opencart"
+  category: "web"
+  client: "seo-implementation-opencart — Technical SEO Fixes Implementation: 301, hreflang, Schema.org"
+  client_uk: "seo-implementation-opencart — Впровадження технічних SEO-правок: 301, hreflang, Schema.org"
+  role: "Solo Developer"
+  period: "Dec 2026 – ongoing"
+  stack: ["OpenCart", "OCMOD", "WordPress", "PHP", "nginx", "Schema.org", "hreflang"]
+  summary_en: "Have an SEO task list nobody implements? I do the 301 redirects, hreflang, canonical and Schema.org on OpenCart or WordPress and report before and after."
+  summary_uk: "Є SEO-ТЗ, а робити його нікому? Впроваджую 301-редиректи, hreflang, canonical і Schema.org на OpenCart чи WordPress та звітую «було / стало»."
+  permalink: "/portfolio/seo-implementation-opencart/"
+
+- slug: "corporate-email-dns"
+  category: "web"
+  client: "corporate-email-dns — Corporate Email and DNS Setup: MX, SPF, DKIM, DMARC, SMTP"
+  client_uk: "corporate-email-dns — Налаштування корпоративної пошти та DNS: MX, SPF, DKIM, DMARC, SMTP"
+  role: "Solo Developer"
+  period: "Dec 2026 – ongoing"
+  stack: ["DNS", "SPF", "DKIM", "DMARC", "SMTP", "Google Workspace", "Postfix"]
+  summary_en: "Mail from your domain lands in spam or does not arrive? I set up mailboxes, MX, SPF, DKIM, DMARC and SMTP for the site, and check delivery."
+  summary_uk: "Листи з домену летять у спам або не доходять? Налаштовую скриньки, MX, SPF, DKIM, DMARC і SMTP для сайту та перевіряю доставлення."
+  permalink: "/portfolio/corporate-email-dns/"
+
+- slug: "site-crash-recovery"
+  category: "web"
+  client: "site-crash-recovery — Emergency Site Recovery After a Crash or Update"
+  client_uk: "site-crash-recovery — Аварійне відновлення сайту після збою чи оновлення"
+  role: "Solo Developer"
+  period: "Dec 2026 – ongoing"
+  stack: ["WordPress", "OpenCart", "PHP", "MySQL", "nginx", "Linux VPS"]
+  summary_en: "White screen or 500 error after an update? I take a copy, find the cause in the logs, bring the site back and set up backups and monitoring."
+  summary_uk: "Білий екран чи помилка 500 після оновлення? Роблю копію, знаходжу причину в логах, повертаю сайт у роботу й налаштовую резервні копії та моніторинг."
+  permalink: "/portfolio/site-crash-recovery/"
+
 - slug: "web-concierge"
   category: "ai"
   client: "web-concierge — AI Assistant for Your Website: Catalog Answers and Order Taking"
