@@ -8,6 +8,8 @@
   summary_en: "Losing orders while routine questions wait for a manager? An AI assistant for shops in Telegram and on the web: answers 24/7 in Ukrainian strictly from the catalog, takes orders with Nova Poshta delivery inside the chat and hands hard cases to a person. Google Sheets, CRM and feed sync are connected per project. Live demo in the browser and in Telegram."
   summary_uk: "Замовлення губляться, поки типові питання чекають менеджера? ШІ-консультант для магазинів у Telegram і на сайті: відповідає 24/7 українською строго по каталогу, приймає замовлення з доставкою Новою Поштою прямо в чаті й передає складне людині. Google Sheets, CRM і синхронізацію фідів підключаю під проєкт. Живе демо в браузері та Telegram."
   permalink: "/portfolio/shop-concierge/"
+  hero_image: "/portfolio/assets/images/shop-concierge/hero-0900x0530.png"
+  hero_image_uk: "/portfolio/assets/images/shop-concierge/hero-uk-0900x0530.png"
 
 - slug: "marketing-attribution-tracking"
   category: "integration"

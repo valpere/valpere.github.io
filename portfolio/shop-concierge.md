@@ -57,6 +57,15 @@ Online shops on Telegram, Instagram, Prom, Horoshop or OpenCart; service busines
 4. Dialog data written to the spreadsheet or CRM, with incomplete fields marked, never guessed.
 5. Tests on real scenarios, Docker deployment on a VPS, code and instructions handed over.
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/shop-concierge/shop-concierge-flow-en-1-950x765.png)
+
+## Artifacts
+
+- A configured bot and web widget with your shop's knowledge base and products.
+- Orders delivered where agreed (Telegram, Google Sheets or CRM), code and instructions.
+
 ## Stack
 
 `Go` · `Python` · `Telegram Bot API` · `Telegram Mini Apps` · `Web Widget` · `OpenAI API` · `Gemini API` · `Google Sheets` · `YML/XML` · `KeyCRM / SalesDrive` · `Docker`

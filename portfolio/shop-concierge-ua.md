@@ -59,6 +59,15 @@ lang_alt: /portfolio/shop-concierge/
 4. Запис даних діалогу в таблицю чи CRM із явною позначкою неповних полів, без домислювання.
 5. Тести на реальних сценаріях, деплой у Docker на VPS, передача коду та інструкції.
 
+## Архітектурна схема
+
+![Архітектурна схема](/portfolio/assets/images/shop-concierge/shop-concierge-flow-uk-1-950x765.png)
+
+## Артефакти для клієнта
+
+- Налаштований бот і веб-віджет із базою знань та товарів вашого магазину.
+- Замовлення в погодженому місці (Telegram, Google Sheets або CRM), код та інструкція.
+
 ## Стек
 
 `Go` · `Python` · `Telegram Bot API` · `Telegram Mini Apps` · `Web Widget` · `OpenAI API` · `Gemini API` · `Google Sheets` · `YML/XML` · `KeyCRM / SalesDrive` · `Docker`
