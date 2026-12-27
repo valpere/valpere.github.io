@@ -39,6 +39,10 @@ Online shops and service businesses with their own site and a price list or cata
 - *Stage 1 MVP (7–10 days):* assistant on the site, product knowledge base, order taking, hard cases handed to a manager.
 - *Self-Hosted with integrations (14–21 days):* deployment on your VPS, CRM and feeds, improvement on new dialogs.
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/web-concierge/web-concierge-flow-en-1-1020x680.png)
+
 ## Artifacts
 
 - A configured web assistant with your shop's knowledge base.
