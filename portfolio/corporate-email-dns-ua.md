@@ -42,6 +42,10 @@ lang_alt: /portfolio/corporate-email-dns/
 4. Тести доставлення та перевірка заголовків.
 5. Передача доступів і короткої інструкції.
 
+## Архітектурна схема
+
+![Архітектурна схема](/portfolio/assets/images/corporate-email-dns/corporate-email-dns-flow-uk-1-300x860.png)
+
 ## Артефакти для клієнта
 
 - Таблиця DNS-записів «було / стало».

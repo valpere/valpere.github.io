@@ -43,6 +43,10 @@ Shop and site owners with a ready SEO task list; SEO specialists and agencies th
 4. `canonical`, `hreflang`, JSON-LD checked with validators.
 5. Re-crawl and report.
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/seo-implementation-opencart/seo-implementation-opencart-flow-en-1-300x860.png)
+
 ## Artifacts
 
 - OCMOD modifications or a plugin, and the redirect config.

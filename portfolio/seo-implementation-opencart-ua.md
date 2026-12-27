@@ -45,6 +45,10 @@ SEO-аудит або ТЗ від спеціаліста вже є, але пр�
 4. `canonical`, `hreflang`, JSON-LD, перевірка валідаторами.
 5. Повторний обхід і звіт.
 
+## Архітектурна схема
+
+![Архітектурна схема](/portfolio/assets/images/seo-implementation-opencart/seo-implementation-opencart-flow-uk-1-300x860.png)
+
 ## Артефакти для клієнта
 
 - Модифікатори OCMOD чи плагін і конфіг редиректів.

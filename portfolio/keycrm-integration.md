@@ -43,6 +43,10 @@ Online shops on KeyCRM with several sales channels and two or more managers.
 4. Alert and SLA rules in Telegram.
 5. Tests on real scenarios, deployment, instructions.
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/keycrm-integration/keycrm-integration-flow-en-1-300x860.png)
+
 ## Artifacts
 
 - The integration service with code and instructions.

@@ -45,6 +45,10 @@ lang_alt: /portfolio/site-crash-recovery/
 4. Перевірка головних сценаріїв: каталог, кошик, форми, адмінка.
 5. Копії, моніторинг, звіт.
 
+## Архітектурна схема
+
+![Архітектурна схема](/portfolio/assets/images/site-crash-recovery/site-crash-recovery-flow-uk-1-300x860.png)
+
 ## Артефакти для клієнта
 
 - Резервна копія до втручання.
