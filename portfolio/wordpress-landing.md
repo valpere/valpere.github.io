@@ -17,6 +17,10 @@ For a local business or service that needs a fast one-page site without heavy pa
 2. LocalBusiness structured data, opening hours and a Google Maps "Get directions" button for mobile visitors.
 3. Deployment to hosting with HTTPS/SSL and a backup, with the first screen demonstrated within 24 hours, before the final build.
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/wordpress-landing/wordpress-landing-flow-en-1-630x840.png)
+
 ## Stack
 
 `WordPress` · `PHP` · `PSD/Figma` · `SVG` · `WebP` · `Schema.org LocalBusiness` · `Google Maps` · `HTTPS/SSL`

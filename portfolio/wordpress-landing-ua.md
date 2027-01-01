@@ -19,6 +19,10 @@ image: /portfolio/assets/images/wordpress-landing/hero-0900x0530.png
 2. Мікророзмітка LocalBusiness, години роботи та кнопка «Прокласти маршрут» у Google Maps для мобільних відвідувачів.
 3. Розгортання на хостингу з HTTPS/SSL, резервною копією та демонстрацією першого екрана за 24 години до фінальної збірки.
 
+## Архітектурна схема
+
+![Архітектурна схема](/portfolio/assets/images/wordpress-landing/wordpress-landing-flow-uk-1-630x840.png)
+
 ## Вартість (орієнтир)
 
 - *Лендінг під ключ:* від 5000 UAH.
