@@ -24,6 +24,10 @@ image: /portfolio/assets/images/expert-personal-website/hero-0900x0530.png
 
 **Опційно — особистий кабінет клієнта:** звіти, плани, матеріали, закрите зберігання файлів і фото, GDPR для клієнтів у ЄС.
 
+## Архітектурна схема
+
+![Архітектурна схема](/portfolio/assets/images/expert-personal-website/expert-personal-website-flow-uk-1-1200x740.png)
+
 ## Вартість (орієнтир)
 
 - *Сайт під ключ:* від 7000 UAH.

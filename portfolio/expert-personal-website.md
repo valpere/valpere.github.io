@@ -22,6 +22,10 @@ A personal showcase for an expert: service packages, online booking or a request
 
 **Optional client portal:** reports, plans, materials, private storage for files and photos, GDPR for clients in the EU.
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/expert-personal-website/expert-personal-website-flow-en-1-1200x740.png)
+
 ## Stack
 
 `Next.js / React` or `WordPress` · `PostgreSQL / Supabase` · `Telegram Bot API` · `Stripe / Monobank / LiqPay` · `HTTPS/SSL`
