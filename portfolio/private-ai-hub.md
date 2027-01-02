@@ -19,6 +19,24 @@ Private, independent AI for lawful business tasks, without over-cautious refusal
 4. **Tests on real work scenarios:** documents, web, browser, automation, voice and text pipelines.
 5. **Safe role separation for browser agents:** protection against prompt injection.
 
+## Three ways to work from a Mac
+
+Cloud models run without being downloaded to the computer.
+
+1. **Venice CLI:** type a request in Terminal and the model answers. The default model is set once; `-m` picks another.
+2. **Claude Code through Claude Code Router (CCR):** the familiar Claude Code with a separate Venice profile. The main Claude configuration stays unchanged, models are switched with `/model`, and the request log shows which model actually answered.
+3. **An existing company gateway:** for those who already have a gateway that supports Anthropic Messages, a separate settings file. The Venice key stays on the gateway side.
+
+## What the launch guide looks like
+
+Written for a person with no terminal experience:
+
+- a route chosen by what you want to do today;
+- a check for Node.js 22+ and npm, an API key with a spending limit kept in a password manager;
+- copy-paste commands (`veniceai-cli 2.1.0`, `claude-code-router 3.1.6`) and a screenshot of each setup screen;
+- a short test request for every model;
+- a table of common errors (`command not found`, `401`, `402`, `429`, `Connection refused`) and the way back to regular Claude.
+
 ## What you get
 
 - a comparison matrix;
