@@ -45,6 +45,10 @@ image: /portfolio/assets/images/private-ai-hub/hero-0900x0530.png
 - вибір основного та резервного стеку;
 - покрокову інструкцію запуску на Mac / Linux / VPS.
 
+## Архітектурна схема
+
+![Архітектурна схема](/portfolio/assets/images/private-ai-hub/private-ai-hub-flow-uk-1-980x1110.png)
+
 ## Вартість (орієнтир)
 
 - *Підбір і налаштування:* від 4750 UAH.

@@ -43,6 +43,10 @@ Written for a person with no terminal experience:
 - a choice of primary and backup stack;
 - a step-by-step launch guide for Mac / Linux / VPS.
 
+## Architecture diagram
+
+![Architecture diagram](/portfolio/assets/images/private-ai-hub/private-ai-hub-flow-en-1-980x1110.png)
+
 ## Stack
 
 `Venice AI` · `OpenRouter` · `CCR` · `Ollama` · `vLLM` · `Apple Silicon` · `GPU VPS`
