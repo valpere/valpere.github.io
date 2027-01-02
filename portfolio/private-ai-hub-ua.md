@@ -39,6 +39,24 @@ image: /portfolio/assets/images/private-ai-hub/hero-0900x0530.png
 - перевірка кожної моделі коротким запитом;
 - таблиця типових помилок (`command not found`, `401`, `402`, `429`, `Connection refused`) і повернення до звичайного Claude.
 
+### Приклад: екрани налаштування Venice в CCR
+
+Крок 1. Вибір власного провайдера.
+
+![Список провайдерів у Claude Code Router](/portfolio/assets/images/private-ai-hub/ccr-provider-1-630x266.png)
+
+Крок 2. Назва та адреса API.
+
+![Поля Name та API endpoint для Venice](/portfolio/assets/images/private-ai-hub/ccr-address-2-630x329.png)
+
+Крок 3. Ключ API.
+
+![Вибраний варіант API key та порожнє поле](/portfolio/assets/images/private-ai-hub/ccr-key-3-630x415.png)
+
+Крок 4. Вибір моделей.
+
+![Три моделі у колонці Added models](/portfolio/assets/images/private-ai-hub/ccr-models-4-950x454.png)
+
 ## Що ви отримуєте
 
 - порівняльну матрицю;
