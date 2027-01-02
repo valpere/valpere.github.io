@@ -37,6 +37,24 @@ Written for a person with no terminal experience:
 - a short test request for every model;
 - a table of common errors (`command not found`, `401`, `402`, `429`, `Connection refused`) and the way back to regular Claude.
 
+### Example: Venice setup screens in CCR
+
+Step 1. Choose a custom provider.
+
+![Provider list in Claude Code Router](/portfolio/assets/images/private-ai-hub/ccr-provider-1-630x266.png)
+
+Step 2. Name and API address.
+
+![Name and API endpoint fields for Venice](/portfolio/assets/images/private-ai-hub/ccr-address-2-630x329.png)
+
+Step 3. API key.
+
+![API key option selected with an empty field](/portfolio/assets/images/private-ai-hub/ccr-key-3-630x415.png)
+
+Step 4. Pick the models.
+
+![Three models in the Added models column](/portfolio/assets/images/private-ai-hub/ccr-models-4-950x454.png)
+
 ## What you get
 
 - a comparison matrix;
