@@ -1,3 +1,27 @@
+- slug: "expert-personal-website"
+  category: "web"
+  client: "expert-personal-website — Turnkey Personal Website for an Expert: Booking, Packages, Client Portal"
+  client_uk: "expert-personal-website — персональний сайт експерта під ключ: запис, тарифи, кабінет клієнта"
+  role: "Solo Developer"
+  period: "Jan 2027 – ongoing"
+  stack: ["Next.js", "WordPress", "PostgreSQL", "Supabase", "Telegram Bot API", "Monobank", "LiqPay", "Stripe"]
+  summary_en: "Clients ask the same questions in messengers before they book? A personal site shows your service packages and reviews, takes bookings into Telegram or a CRM and, if needed, gives each client a private portal."
+  summary_uk: "Клієнти перед записом питають те саме в месенджерах? Персональний сайт показує пакети послуг і відгуки, приймає запис у Telegram чи CRM і за потреби дає кожному клієнту особистий кабінет."
+  permalink: "/portfolio/expert-personal-website/"
+  hero_image: "/portfolio/assets/images/expert-personal-website/hero-0900x0530.png"
+
+- slug: "private-ai-hub"
+  category: "ai"
+  client: "private-ai-hub — Private AI Without Needless Restrictions: Venice AI, Ollama, OpenRouter"
+  client_uk: "private-ai-hub — приватний ШІ без зайвих обмежень: Venice AI, Ollama, OpenRouter"
+  role: "Solo Consultant / Architect"
+  period: "Jan 2027 – ongoing"
+  stack: ["Venice AI", "OpenRouter", "Ollama", "vLLM", "CCR"]
+  summary_en: "Public chatbots refuse lawful work tasks, or you cannot send them your data? I compare no-log APIs and local models on your scenarios and set up a primary and a backup stack."
+  summary_uk: "Публічні чат-боти відмовляють у законних робочих задачах, а дані віддавати їм не можна? Порівнюю API без логів і локальні моделі на ваших сценаріях та налаштовую основний і резервний стек."
+  permalink: "/portfolio/private-ai-hub/"
+  hero_image: "/portfolio/assets/images/private-ai-hub/hero-0900x0530.png"
+
 - slug: "wordpress-landing"
   category: "web"
   client: "wordpress-landing — Turnkey WordPress Landing Page: PSD/Figma to a Fast Site"
